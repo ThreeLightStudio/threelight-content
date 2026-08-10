@@ -1,5 +1,6 @@
 import {
   bodyToLines,
+  canonicalDocumentSha256,
   parseCanonicalDocument,
   parseFlags,
   requireFlag,
@@ -14,6 +15,7 @@ const main = () => {
 
   console.log(`file: ${document.relativePath}`)
   console.log(`body-sha256: ${sha256(document.body)}`)
+  console.log(`document-sha256: ${canonicalDocumentSha256(document.frontmatter, document.body)}`)
   console.log(`body-lines: ${lines.length}`)
   if (lines.length === 0) {
     console.log('body is empty; use --start-line 1 --end-line 0 to insert the first content.')

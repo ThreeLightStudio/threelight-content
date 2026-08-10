@@ -261,3 +261,6 @@ export const stableJson = (value: unknown): string => {
   }
   return JSON.stringify(value)
 }
+
+export const canonicalDocumentSha256 = (frontmatter: Frontmatter, body: string): string =>
+  sha256(`${stableJson(frontmatter)}\n${body}`)

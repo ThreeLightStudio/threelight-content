@@ -1,0 +1,28 @@
+{
+  "curatedCanonicalDocuments": [
+    {
+      "path": "projects/miridih--7xaCEUZv.ko.md",
+      "reason": "Public portfolio redaction pending retirement of the Studio source document.",
+      "requiredIdentity": {
+        "id": "7xaCEUZv",
+        "slug": "miridih",
+        "type": "project",
+        "language": "ko",
+        "createdAt": "2026-06-06T00:00:00+09:00"
+      },
+      "approvedDocumentSha256": "5d0ba6ef9c2e0a1d8c29e001d378af86ac7053172f57075ade943d2e6a1e3e94"
+    },
+    {
+      "path": "projects/miridih--7xaCEUZv.en.md",
+      "reason": "Public portfolio redaction pending retirement of the Studio source document.",
+      "requiredIdentity": {
+        "id": "7xaCEUZv",
+        "slug": "miridih",
+        "type": "project",
+        "language": "en",
+        "createdAt": "2026-06-06T00:00:00+09:00"
+      },
+      "approvedDocumentSha256": "96106fd6d33d7ad0c3036ed589a691018553b236b4859c6c09eaa667e9092640"
+    }
+  ]
+}

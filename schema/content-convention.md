@@ -81,6 +81,7 @@ projections:
 | `date` | A meaningful ISO 8601 calendar date string (`"YYYY-MM-DD"`). Quote it so every YAML consumer receives the same string value. Omit when no single date is known. |
 | `publishedAt` | Exact ISO 8601 timestamp including timezone, when precise public release ordering is meaningful. Use this instead of `date`, not alongside it. |
 | `topics` | A list of concise, reusable lowercase kebab-case labels. Omit rather than invent labels. |
+| `series` | One lowercase kebab-case editorial grouping for a deliberately connected set of documents. Use it when consumers need to render the set together; do not use it to duplicate a type-specific category. |
 
 ### Language variants
 

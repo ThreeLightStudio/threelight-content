@@ -115,6 +115,11 @@ added when their information is known and useful. See
 initial convention and an example document in
 [content/articles/canonical-content-source--7sJjYFKa.en.md](content/articles/canonical-content-source--7sJjYFKa.en.md).
 
+Use optional `series` only for a deliberately connected editorial set. It is
+distinct from `type` and `topics`: for example, Studio's evolution records are
+`type: log` with `series: threelight-studio-evolution`, while future product
+logs may use different series values.
+
 Projection metadata describes intended use by a consumer; it does not make
 that consumer the owner of the content. For example, an article intended only
 for Medium can live here with a publisher projection. No ThreeLight Studio
@@ -137,6 +142,37 @@ bun run content:check
 `content:update` addresses body lines only. It checks the body hash shown by
 `content:lines`, replaces the requested range, and updates `updatedAt` in the
 same atomic write. It never changes `id`, `createdAt`, or `publishedAt`.
+
+## Studio public-content migration
+
+The one-time Studio migration imports the public project and Atlas source
+records only. It does not consume or replace Studio at runtime. Provide the
+Studio repository root explicitly:
+
+```bash
+bun run content:migrate-studio -- --studio-root /path/to/threelight-studio --mode write
+bun run content:migrate-studio -- --studio-root /path/to/threelight-studio --mode check
+```
+
+`write` creates only missing canonical documents and fails if an existing
+target differs from the mapped source. `check` makes no changes and verifies
+the committed documents still match the supported Studio source records.
+Studio root-relative Markdown links are normalized to
+`https://threelight-studio.com/...` so the imported documents remain valid
+outside the Studio host. Atlas block `type` is a Studio presentation hint and
+is flattened into standard Markdown headings and bodies; `format` controls
+whether the content is Markdown, text, Mermaid, or code. A future
+`threelight-*` fence is reserved for content whose meaning cannot be
+represented in standard Markdown.
+
+Approved public-redaction exceptions live in
+`migrations/studio-public-content-curation.json`. Each exception records the
+document's immutable identity and a SHA-256 fingerprint of its approved
+canonical frontmatter and body. The command reports only documents matching
+that approved snapshot as curated; all other source-derived documents must
+match Studio exactly. Use `content:lines` to obtain the body and document
+hashes, and update the curated fingerprint deliberately whenever an approved
+curated document changes.
 
 ## Boundaries
 

@@ -6,6 +6,7 @@
   "scripts": {
     "content:new": "bun scripts/create-content-document.ts",
     "content:variant": "bun scripts/create-content-variant.ts",
+    "content:migrate-studio": "bun scripts/migrate-studio-public-content.ts",
     "content:lines": "bun scripts/list-content-lines.ts",
     "content:update": "bun scripts/update-content-document.ts",
     "content:check": "bun scripts/check-content.ts",

@@ -11,6 +11,7 @@ import {
 } from './lib/content'
 
 const FILENAME_PATTERN = /^([a-z0-9]+(?:-[a-z0-9]+)*)--([A-Za-z0-9]{8})\.([a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)\.md$/
+const TOPIC_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const requiredFields = ['id', 'slug', 'type', 'language', 'title', 'summary', 'createdAt', 'updatedAt', 'status']
 const localeSpecificFields = new Set([
   'language',
@@ -73,6 +74,14 @@ const main = () => {
     }
     if (metadata.date !== undefined && metadata.publishedAt !== undefined) {
       errors.push(`${document.relativePath}: date and publishedAt cannot coexist.`)
+    }
+    if (metadata.topics !== undefined) {
+      if (!Array.isArray(metadata.topics) || metadata.topics.some((topic) => typeof topic !== 'string' || !TOPIC_PATTERN.test(topic))) {
+        errors.push(`${document.relativePath}: topics must be an array of lowercase kebab-case strings.`)
+      }
+    }
+    if (metadata.series !== undefined && (typeof metadata.series !== 'string' || !TOPIC_PATTERN.test(metadata.series))) {
+      errors.push(`${document.relativePath}: series must be a lowercase kebab-case string.`)
     }
     if (metadata.id !== filenameId || metadata.slug !== filenameSlug || metadata.language !== filenameLanguage) {
       errors.push(`${document.relativePath}: filename identity does not match frontmatter.`)
