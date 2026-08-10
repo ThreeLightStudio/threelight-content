@@ -1,0 +1,14 @@
+{
+  "name": "threelight-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content:new": "bun scripts/create-content-document.ts",
+    "content:variant": "bun scripts/create-content-variant.ts",
+    "content:lines": "bun scripts/list-content-lines.ts",
+    "content:update": "bun scripts/update-content-document.ts",
+    "content:check": "bun scripts/check-content.ts",
+    "test": "bun test"
+  }
+}
