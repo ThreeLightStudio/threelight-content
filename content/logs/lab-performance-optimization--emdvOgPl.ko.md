@@ -16,8 +16,54 @@ topics:
   - "telemetry"
   - "diagnostics"
   - "optimization"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Lab Note"
+    order: 8
+    tags:
+      - "Incident"
+      - "Memoization"
+      - "Performance"
+      - "Telemetry"
+      - "Diagnostics"
+      - "Optimization"
+    narrative: "직접 구축한 알고리즘 아카이브 진단 절차를 아틀라스 본체에 거꾸로 적용해 불필요한 연산을 제거하고, 오버엔지니어링 경계를 설정하여 단순하지만 강력한 useMemo를 이식한 튜닝 기록입니다."
+  record:
+    atlasTime: "알고리즘 랩 실측 피드백 반영 및 useMemo를 이용한 예방적 최적화 단계"
+    actualWork: "Atlas.tsx의 메타데이터 가공 로직을 useMemo로 통합하여 최적화하고, 성능 및 메모리 실측 데이터를 분석하여 최적의 대안(오버엔지니어링 방지)을 도출했습니다. 이후 측정용 임시 코드를 정리하고 추천 알고리즘 UX 개선을 위한 백로그 이슈(ISSUE-019)를 등록했습니다."
+    remainingCost: "향후 아카이브 노드가 모든 카테고리로 늘어났을 때 첫 렌더링에 몰릴 초기 연산 비용과, Web Worker 기반 태스크 큐로 전환할 시점을 자동으로 판단하는 임계값 기준을 마련하는 일"
+    relatedLayers:
+      - "surface"
+      - "core"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "lab-performance-optimization-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "lab-performance-optimization-tech"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "lab-performance-optimization-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "lab-performance-optimization-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:lab-performance-optimization-narrative -->
+
 ## Incident Log 008 // 직접 만든 도구 사용해보기(Dog food Eating), 자체 구축 알고리즘 아카이브를 통한 스튜디오 구현체 상황 검증기
 
 우리가 만든 [알고리즘 아카이브(/lab/algorithm)](https://threelight-studio.com/lab/algorithm)를 다른 사람들에게 추천해주기 전에, 정작 우리 제품(스튜디오 본체)에 직접 적용했을 때 제대로 성능이 개선되는지부터 검증해보고 싶었습니다. (스튜디오에 알고리즘 아카이브를 처음 만들게 된 상세한 이유는 [알고리즘 실험실 구축 일지](https://threelight-studio.com/atlas/frontend-systems/algorithm-lab-init-Rn252lwj)에서 볼 수 있습니다.) '남의 프로젝트를 돕기 전에 우리부터 직접 써보고 제대로 작동하는지 확인하자'는 생각으로 우리 코드의 성능을 먼저 살펴보기 시작했습니다.
@@ -25,6 +71,8 @@ series: threelight-studio-evolution
 개선할 지점은 생각보다 가까운 곳에 있었습니다. 로드맵 리스트를 보여주는 [시스템 아카이브(Atlas)](https://threelight-studio.com/atlas) 화면이었는데, 화면 하단의 태그 클라우드와 분류 통계(태그 빈도, 분류 타입 등)를 만드는 가공 로직이 컴포넌트 렌더 함수 최상단에 그대로 들어있었습니다.
 
 이 때문에 사용자가 다국어 설정을 바꿀 때마다 매번 전체 노드를 새로 순회하고 정렬하는 연산이 실행되고 있었습니다. 지금은 노드가 7개뿐이라 티가 나지 않지만, 데이터가 쌓일수록 메인 스레드에 부담이 될 것이 분명했습니다. 랩의 알고리즘 진단 흐름을 우리 본체 코드에 직접 적용해 최적화해보기로 했습니다.
+
+<!-- threelight-atlas-block:lab-performance-optimization-tech -->
 
 ## Technical Explanation // useMemo를 이용한 통합 캐싱과 오버엔지니어링 기준점
 
@@ -58,6 +106,8 @@ flowchart TD
 
 이 작업을 진행하면서 AI 에이전트가 최적화 대안을 제안할 때 갖춰야 할 UX 측면의 개선점들도 여럿 발견했습니다. 첫째, 에이전트 환경에서 로컬 측정을 위한 셋업이 필요한지 먼저 물어보는 단계가 필요합니다. 둘째, 복잡한 알고리즘을 제안하기 전에 먼저 실측치부터 재보며 오버엔지니어링 여부를 짚고 넘어가야 합니다. 셋째, 질문 과정이 늘어지지 않도록 에이전트가 상황을 먼저 진단하는 '자체 분석' 옵션이 주어지면 좋겠습니다. 마지막으로 알고리즘 상세 페이지에 코드 스니펫과 프롬프트 가이드가 포함되어 있다는 점을 사용자에게 확실히 인지시켜야 합니다. 이 고민들은 모두 정리해 개선 과제(ISSUE-019) 이슈 카드로 등록했습니다.
 
+<!-- threelight-atlas-block:lab-performance-optimization-insight -->
+
 ## Applied Insight // 불필요한 연산의 완전 차단과 실측 데이터 비교
 
 최적화를 마친 뒤 측정한 결과는 확실했습니다. (측정이 끝난 뒤 검증용 로깅 및 계측 코드는 모두 깨끗이 정리했습니다.)
@@ -71,6 +121,8 @@ flowchart TD
   - As-Is: 문제 발견 시 데이터 규모에 대한 정밀한 고려 없이 랩의 복잡한 알고리즘을 무조건 제안하기 쉬웠음.
   - To-Be (이번 최적화): 에이전트 스스로 실측치 분석을 통해 오버엔지니어링을 차단하고, `useMemo` 캐싱이라는 가장 적합하고 가벼운 대안을 제시하여 반영.
   - 결과: 에이전트와 인간 개발자가 협업하며 성능 데이터를 기준으로 오버엔지니어링 없이 최선의 해결책을 찾아가는 과정을 검증했습니다.
+
+<!-- threelight-atlas-block:lab-performance-optimization-cost -->
 
 ## Remaining Cost // ISSUE-019를 통한 알고리즘 추천 UX 및 프롬프트 고도화
 

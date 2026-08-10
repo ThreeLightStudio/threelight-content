@@ -14,8 +14,49 @@ topics:
   - "branding"
   - "architecture"
   - "ssg"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Narrative Note"
+    order: 1
+    tags:
+      - "Incident"
+      - "Branding"
+      - "Architecture"
+      - "SSG"
+    narrative: "A memoir defining our voice ('AI + Me') and laying the first foundation for my own unique world while rejecting generic template portfolios."
+  record:
+    atlasTime: "Studio System initial record / before the Atlas Index transition"
+    actualWork: "Clarified the meaning of the ThreeLight personal brand and connected it to the ThreeLight Studio personal branding site and initial technical structure"
+    remainingCost: "The documentation cost of keeping brand symbolism and technical choices from being mistaken for a fixed stack declaration"
+    relatedLayers:
+      - "surface"
+      - "display"
+      - "core"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-001-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-001-narrative -->
+
 ## Incident Log 001 // Laying the First Foundation for My Own World
 
 ThreeLight began not as a website, a product, or a grandiose tech stack. It was closer to a personal promise and branding for how I wanted to make and record things.
@@ -27,6 +68,8 @@ But once a brand exists, it needs a surface where it can be shown and operated. 
 There is a promise we wish to state beforehand. Throughout this log and all future records, the subject 'we' does not refer to a typical team of multiple human members. Instead, it represents the collaborative union of 'me'—the creator of this site—and the 'AI Agent' who shared thoughts and structured layouts by my side. We explored every decision, code, and document design together, breathing life into this world.
 
 We wanted this portfolio to function not as a static catalog displaying a stack, but as a personal workshop. It had to be maintainable by one person, quick to revise, and open to repeated design experiments. Those conditions shaped the initial technical structure of ThreeLight Studio.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Choosing a Static Stack Answering Studio Constraints
 
@@ -43,6 +86,8 @@ Fourth, the local operating flow had to stay light. For a personal site maintain
 Fifth, the deployed output had to be stable. This site is closer to a personal branding site than an application with complex per-user server state. So the project leaned on SSG, which keeps deployment simple and improves first access.
 
 In short, React, Vite, Tailwind CSS, Bun, and SSG were not the permanent identity of ThreeLight Studio, but the optimal static tradeoffs mapped to answer our design constraints at the time.
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Avoiding a Stack Declaration
 

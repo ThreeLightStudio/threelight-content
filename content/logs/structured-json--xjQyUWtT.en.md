@@ -14,8 +14,48 @@ topics:
   - "data-architecture"
   - "static-imports"
   - "type-safety"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Narrative Note"
+    order: 4
+    tags:
+      - "Incident"
+      - "Data Architecture"
+      - "Static Imports"
+      - "Type Safety"
+    narrative: "A memoir on dismantling familiar Markdown editors to secure zero parsing overhead and absolute static type safety in our build flow."
+  record:
+    atlasTime: "Studio System initial record / Content data architecture establishment stage"
+    actualWork: "Analyzed rendering limits of raw Markdown and built an Atlas-dedicated JSON static data pipeline featuring built-in multilingual mappings and block type declarations"
+    remainingCost: "The writing overhead cost of manually complying with strict JSON syntax and type schema standards instead of using a standard document editor"
+    relatedLayers:
+      - "surface"
+      - "core"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-004-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-004-narrative -->
+
 ## Incident Log 004 // Why I Chose to Write Content in JSON Instead of Markdown
 
 When planning the knowledge archive (Atlas) to run alongside the portfolio, we had to decide on the data format for our documents. As a developer, the first candidate that came to mind was, of course, Markdown (.md). In typical text editors and blogging setups, Markdown offers the most intuitive and comfortable environment for writing documents.
@@ -23,6 +63,8 @@ When planning the knowledge archive (Atlas) to run alongside the portfolio, we h
 However, we immediately hit Markdown's limits once we drafted the detailed design of the archive. The logs we needed were not just simple, continuous paragraphs. Within a single incident, Korean (KO) and English (EN) translations had to pair symmetrically at the key level, enriched with rich metadata like dates and related layers. Furthermore, the body content demanded block-based rendering where hierarchies and types—such as narrative text, terminal-style code logs, diagrams, and insight notes—were strictly classified.
 
 To cram all of these requirements into a single `.md` file, we would have to rely heavily on complex Frontmatter configurations or implement heavy MDX runtimes or a custom regex-based text parsing engine. This would weigh down our build pipeline and increase parsing overhead at runtime. Thus, we abandoned the familiar writing convenience of raw document editors and steered fully toward a structured JSON (.json) data architecture that guarantees static type safety and multilingual scalability.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Implementing a Multilingual Block Schema Without a Custom Parser
 
@@ -48,6 +90,8 @@ flowchart TD
   end
   old -->|Pivot| new
 ```
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Strict Schema Compliance and Data Integrity Costs
 

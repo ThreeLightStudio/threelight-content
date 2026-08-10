@@ -16,8 +16,61 @@ topics:
   - "bun"
   - "agent"
   - "dx"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "ai-agent-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "System Protocol"
+    order: 13
+    tags:
+      - "Incident"
+      - "Automation"
+      - "CLI"
+      - "Bun"
+      - "Agent"
+      - "DX"
+    narrative: "에이전트의 규칙 학습 인지 부하를 낮추고, CLI 도구를 제공해 협업 과정의 동기화 에러를 차단하는 오퍼레이션 엔지니어링 기록입니다."
+  record:
+    atlasTime: "자연어로 작성된 에이전트 협업 지침을, 터미널에서 바로 실행할 수 있는 자동화 명령어로 보완한 시점"
+    actualWork: "프로젝트 도구 모음에 문서 생성, 변경 이력 및 작성 시간 자동 갱신, 전체 로드맵 데이터 통합 빌드, 릴리즈 메타 정보 생성 기능을 자동으로 처리하는 CLI 명령어 세트를 구현함"
+    remainingCost: "자동화 명령어 개수가 늘어나면서 이 명령어 스크립트 자체를 관리해야 하는 공수가 생겼고, 템플릿 규격이 변경될 때마다 자동화 코드도 같이 수정해야 하는 유지보수 부담이 생겼습니다."
+    relatedLayers:
+      - "observation"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+    - "Automation"
+    - "CLI Tool"
+    - "Bun"
+    - "Agent Architecture"
+  blocks:
+    -
+      id: "local-development-automation-hub-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:local-development-automation-hub-narrative -->
+
 ## Incident Log 014 // 지침을 문서화하는 대신 실행 가능한 자동화 툴을 주다
 
 AI 에이전트와 페어 프로그래밍을 할 때 발목을 잡는 것은 코드 작성 자체가 아니었습니다.
@@ -29,6 +82,8 @@ AI 에이전트와 페어 프로그래밍을 할 때 발목을 잡는 것은 코
 우리의 고민은 명확했습니다.
 **'규칙을 문서로 명시해 읽게 만드는 대신, 에이전트가 실수 없이 실행할 수 있는 초고속 CLI 자동화 툴체인을 만들 순 없을까?'**
 
+<!-- threelight-atlas-block:local-development-automation-hub-technical -->
+
 ## Technical Explanation // Bun 기반의 초고속 스크립트 허브와 파일 라이프사이클 제어
 
 우리는 모든 문서 관리 및 릴리즈 프로세스를 자동화하는 명령 툴킷을 만들었습니다.
@@ -39,6 +94,8 @@ AI 에이전트와 페어 프로그래밍을 할 때 발목을 잡는 것은 코
 - **릴리즈 패키저**: 시맨틱 버전을 올리고 이력 문서를 구조화된 JSON 데이터로 자동 생성
 
 이 모든 도구는 Node.js 대비 월등히 빠른 Bun 런타임을 기반으로 작동하게끔 만들어, 로컬 린트 및 동기화 피드백 루프 시간을 크게 줄였습니다.
+
+<!-- threelight-atlas-block:local-development-automation-hub-diagram -->
 
 ## System Diagram // 스크립트 허브를 통한 협업 워크플로우
 
@@ -65,11 +122,15 @@ sequenceDiagram
   Q-->>A: 9. 빌드 안전 검사 통과 결과 보고
 ```
 
+<!-- threelight-atlas-block:local-development-automation-hub-insight -->
+
 ## Applied Insight // 지침의 암기 대신 툴을 통한 프로세스 제어
 
 자동화 툴을 갖추면서 단순 반복 작업에서 나오던 자잘한 실수가 눈에 띄게 사라졌습니다. 에피소드 및 이슈 생성 컨텍스트 소모(토큰)를 약 50% 절감하고, 타임스탬프 불일치 및 동기화 누락율을 0%로 완벽히 방어했습니다.
 
 이제 에이전트는 복잡한 지침을 억지로 외울 필요 없이, 터미널 명령어를 실행하는 방식으로 작업을 정확하고 민첩하게 끝마칠 수 있게 되었습니다.
+
+<!-- threelight-atlas-block:local-development-automation-hub-cost -->
 
 ## Remaining Cost // 툴체인의 자체 유지보수 비용과 스키마 결합도
 

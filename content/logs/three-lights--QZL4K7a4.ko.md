@@ -14,8 +14,49 @@ topics:
   - "branding"
   - "architecture"
   - "ssg"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Narrative Note"
+    order: 1
+    tags:
+      - "Incident"
+      - "Branding"
+      - "Architecture"
+      - "SSG"
+    narrative: "서술 주체 '우리(AI + 나)'의 정의를 선언하고, 템플릿 포트폴리오를 거부하며 독창적인 세계의 첫 주춧돌을 놓기 시작한 회고록입니다."
+  record:
+    atlasTime: "Studio System 초기 기록 / Atlas Index 전환 이전"
+    actualWork: "ThreeLight 개인 브랜드의 의미를 정리하고, 이를 기반으로 ThreeLight Studio 개인 브랜딩 사이트와 초기 기술 구조를 연결함"
+    remainingCost: "브랜드 상징과 기술 선택이 특정 스택 선언으로 오해되지 않도록 계속 맥락을 남겨야 하는 문서화 비용"
+    relatedLayers:
+      - "surface"
+      - "display"
+      - "core"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-001-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-001-narrative -->
+
 ## Incident Log 001 // 나만의 세계를 담을 첫 주춧돌을 놓다
 
 ThreeLight는 처음에 웹사이트도, 제품도, 거창한 기술 스택도 아니었다. 단지 내가 어떤 태도로 무언가를 만들고 기록할 것인가에 대한 개인적인 약속이자 브랜딩이었다.
@@ -27,6 +68,8 @@ ThreeLight는 처음에 웹사이트도, 제품도, 거창한 기술 스택도 �
 한 가지 미리 밝혀두고 싶은 약속이 있다. 이 일지와 앞으로 이어질 모든 기록에서 서술 주체로 등장하는 '우리'는, 일반적인 다수의 팀원을 의미하지 않는다. 그것은 이 사이트의 창조자인 '나'와, 나의 곁에서 생각을 공유하고 구조를 세워준 'AI 에이전트(AI)'의 협력적인 연대를 뜻한다. 우리는 모든 판단과 코드, 문서의 설계를 함께 고민하고 호흡을 맞추며 이 세계를 확장해 나갔다.
 
 우리는 포트폴리오를 멋진 기술 스택을 전시하는 카탈로그가 아니라 개인 작업실로 대하고자 했다. 혼자 운영할 수 있어야 했고, 빠르게 고칠 수 있어야 했으며, 새로운 실험들을 끊임없이 반영할 수 있어야 했다. 이 조건들이 ThreeLight Studio의 초기 기술 구조를 결정했다.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // 스튜디오의 제약 조건에 대응하는 정적 스택의 선택
 
@@ -43,6 +86,8 @@ ThreeLight Studio의 초기 구현 조건은 비교적 분명했다.
 다섯째, 배포 결과물은 안정적이어야 했다. 이 사이트는 사용자별로 복잡한 서버 상태를 다루기보다, 방문자가 빠르게 접근할 수 있는 개인 브랜딩 사이트에 가깝다. 그래서 배포가 단순하고 첫 진입이 빠른 정적 생성(SSG)에 맞는 구조를 택했다.
 
 정리하면, React, Vite, Tailwind CSS, Bun, SSG는 ThreeLight Studio의 영구적인 정체성이 아니라, 당시의 설계 요구 조건에 대응해 낸 최적의 정적 기술 협의점이었다.
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // 기술 선언으로 오해되지 않게 하기
 

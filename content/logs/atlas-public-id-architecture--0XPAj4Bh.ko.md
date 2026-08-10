@@ -15,8 +15,61 @@ topics:
   - "routing"
   - "content-management"
   - "identity"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Lab Note"
+    order: 9
+    tags:
+      - "Incident"
+      - "Data Architecture"
+      - "Routing"
+      - "Content Management"
+      - "Identity"
+    narrative: "제목이 곧 주소이자 파일명이던 초기 구조를 해체하고, 내부 영구 ID와 공개 URL ID, 작성일 정렬, 사람이 찾기 쉬운 JSON 파일명을 분리해 Atlas의 장기 운영 기반을 정리한 세션 기록입니다."
+  record:
+    atlasTime: "Atlas Incident Archive 식별자 체계 재정비 시점"
+    actualWork: "Atlas 노드에 uid/publicId/slug와 createdAt/updatedAt을 추가하고, URL과 JSON 파일명을 slug-publicId 형식으로 전환함"
+    remainingCost: "향후 새 기록을 추가할 때 publicId, createdAt, 파일명을 빠뜨리지 않도록 작성 절차와 자동 검증을 더 보강해야 하는 운영 비용"
+    relatedLayers:
+      - "surface"
+      - "lower"
+      - "core"
+  relatedDocuments:
+    - "xjQyUWtT"
+    - "emdvOgPl"
+  appliedProjectLabels:
+    - "Atlas Incident Archive"
+    - "Structured JSON Content"
+    - "Public ID Core Foundation"
+  blocks:
+    -
+      id: "atlas-public-id-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "atlas-public-id-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "atlas-public-id-as-is-to-be"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "atlas-public-id-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "atlas-public-id-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:atlas-public-id-narrative -->
+
 ## Incident Log 009 // 제목이 곧 주소였던 구조를 분리하다
 
 처음 Atlas는 아주 단순하게 시작했습니다. 글 제목에서 자연스럽게 뽑은 `id`가 URL이 되고, JSON 파일명도 거의 같은 값을 사용했습니다. 데이터가 몇 개 없을 때는 이 방식이 빠르고 직관적이었습니다. 문제는 기록이 늘어나는 순간부터였습니다.
@@ -24,6 +77,8 @@ series: threelight-studio-evolution
 같은 주제를 다루는 글이 여러 번 나오거나, 제목을 더 좋은 문장으로 고치고 싶어지는 순간 주소와 파일명까지 같이 흔들립니다. 제목은 독자에게 보이는 문장이고, URL은 공유되는 주소이며, 파일명은 우리가 관리하는 저장 위치입니다. 이 세 가지가 한 몸처럼 움직이면 작은 문구 수정도 구조 변경처럼 커집니다.
 
 그래서 우리는 Atlas를 계속 쌓아갈 수 있는 기록 시스템으로 보기 시작했습니다. 제목은 자유롭게 바뀔 수 있어야 하고, 파일은 사람이 찾기 쉬워야 하며, 내부 연결은 절대 흔들리지 않아야 했습니다. 이번 세션은 그 기준을 실제 코드와 데이터에 심은 작업이었습니다.
+
+<!-- threelight-atlas-block:atlas-public-id-technical -->
 
 ## Technical Explanation // uid, publicId, slug, createdAt의 역할 분담
 
@@ -34,6 +89,8 @@ series: threelight-studio-evolution
 `slug`는 사람이 읽을 수 있는 주소 힌트입니다. 최종 URL node segment와 JSON 파일명은 `slug-publicId`로 맞췄습니다. 예를 들면 이 글의 파일명은 `atlas-public-id-architecture-0XPAj4Bh.json`이고, URL도 같은 node segment를 사용합니다.
 
 마지막으로 최신 글 정렬 기준도 정리했습니다. `updatedAt`은 문구 수정과 유지보수 추적에 필요하지만, 목록 순서에 쓰면 작은 수정만으로 글이 위로 튀어 오릅니다. 그래서 `_LATEST_RECORDS`와 featured document는 `createdAt` 기준으로 정렬하고, 같은 날짜 안에서만 `order`를 보조 기준으로 사용했습니다.
+
+<!-- threelight-atlas-block:atlas-public-id-as-is-to-be -->
 
 ## As-Is / To-Be // 제목, URL, 파일명을 분리한 실제 예시
 
@@ -63,6 +120,8 @@ URL: /atlas/frontend-systems/atlas-public-id-architecture-0XPAj4Bh
 
 핵심은 UUID를 사용자가 보게 만드는 것이 아니라, 사용자에게 보이는 짧은 ID와 내부 추적용 ID를 분리하는 것입니다. 그래서 URL은 읽을 수 있고, 파일명은 찾을 수 있고, 내부 연결은 오래 버틸 수 있습니다.
 
+<!-- threelight-atlas-block:atlas-public-id-insight -->
+
 ## Applied Insight // 파일명은 UUID가 아니라 slug-publicId로 둔다
 
 파일명 후보는 크게 두 가지였습니다. 하나는 UUID를 그대로 쓰는 방식이고, 다른 하나는 URL node segment와 같은 `slug-publicId.json`을 쓰는 방식이었습니다.
@@ -70,6 +129,8 @@ URL: /atlas/frontend-systems/atlas-public-id-architecture-0XPAj4Bh
 UUID 파일명은 충돌 가능성이 거의 없지만, 사람이 파일을 찾을 때 의미가 없습니다. 반대로 순수 slug 파일명은 읽기 쉽지만 제목과 주제가 겹칠 때 다시 충돌합니다. `slug-publicId.json`은 이 둘 사이의 균형점이었습니다. 사람이 대략 어떤 글인지 바로 알아볼 수 있고, publicId가 뒤에 붙어 중복 제목도 안전하게 막아줍니다.
 
 이 결정으로 Atlas는 네 가지 층을 갖게 되었습니다. 화면 제목은 자유롭게 바뀔 수 있고, `slug`는 사람이 읽는 힌트가 되며, `publicId`는 URL과 파일명을 안전하게 구분하고, `uid`는 내부 연결을 고정합니다. 이제 제목, URL, 파일명, 내부 연결이 서로의 발목을 잡지 않습니다.
+
+<!-- threelight-atlas-block:atlas-public-id-cost -->
 
 ## Remaining Cost // 자동 검증과 작성 루틴
 

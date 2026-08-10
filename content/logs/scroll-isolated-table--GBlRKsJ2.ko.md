@@ -15,8 +15,53 @@ topics:
   - "scroll-isolation"
   - "layout"
   - "a11y"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Lab Note"
+    order: 5
+    tags:
+      - "Incident"
+      - "Responsive"
+      - "Scroll Isolation"
+      - "Layout"
+      - "A11y"
+    narrative: "단순 뷰어에서 사용자 인터랙션 플랫폼으로 전환하는 디자인 결정과, 스크롤 영역 마크업 격리로 오차율 0px의 모바일 웹 레이아웃을 완성한 우리(AI+인간)의 협동 일지입니다."
+  record:
+    atlasTime: "이 대화 세션 / Surface Layer 반응형 웹 엔진 고도화 단계"
+    actualWork: "Mermaid 코드 전환 속성창 및 테이블 뷰 제어 스위처에 대한 철학적 설계 정립, 모바일 가로 스크롤 붕괴를 해결하기 위한 Scroll-Isolation 마크업 격리 도입, 다국어 텍스트 적층 줄바꿈 개선"
+    remainingCost: "속성창과 데이터 데크가 외곽선 및 패딩을 자연스럽게 공유하도록 하기 위한 컨테이너 조율 오버헤드와, 영한 결합 식별자 다국어 키의 상시 분리 관리 오버헤드"
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-005-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "applied-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-005-narrative -->
+
 ## Incident Log 005 // 모바일 화면에서 밀려나는 테이블 속성 제어바 해결하기
 
 안녕하세요. 오늘은 개인 포트폴리오 사이트에 들어갈 프로젝트 목록 테이블을 다듬으며 겪었던 레이아웃 트러블슈팅 이야기를 공유해보려 합니다.
@@ -24,6 +69,8 @@ series: threelight-studio-evolution
 처음 이 페이지를 설계할 때 인공지능 파트너와 함께 세운 목표는 명확했습니다. 사용자가 데이터를 그냥 읽기만 하는 대신, 코드 원본을 보거나 테이블 크기를 촘촘하게 토글하는 등 뷰의 상태를 직접 제어할 수 있는 속성 전환 패널을 제공하고 싶었습니다. 정적인 화면을 넘어 사용자가 주도적으로 조작하는 대시보드를 지향한 선택이었습니다.
 
 하지만 모바일 화면에서 이 기능을 테스트하자마자 예상치 못한 현상이 발견되었습니다. 모바일 기기의 좁은 화면에서 가로로 긴 표 데이터를 보려고 스크롤을 넘기자, 상단에 단단히 고정되어야 할 속성 제어 패널이 표 데이터와 함께 화면 밖으로 쓸려나갔습니다. 모바일 뷰포트에서 조작 편의성을 주기 위해 만든 패널이, 스크롤 동작 한 번에 접근 불가능해지는 모순이 발생한 것입니다.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // 스크롤 경계를 탈출해 100% 화면 너비에 안착한 스크롤 격리 기법
 
@@ -42,6 +89,8 @@ flowchart TD
 ```
 
 더불어 좁은 모바일 너비에서 영어 시스템 코드와 한글 제목이 한 줄로 엉켜 끊기던 문제도 번역 데이터를 두 개의 키로 이원화하여 해결했습니다. 가로 배치를 포기하고 세로로 적층하는 레이아웃을 도입해, 어떤 해상도에서도 자연스럽게 떨어지는 단어 줄바꿈 방어막을 완성했습니다.
+
+<!-- threelight-atlas-block:applied-insight -->
 
 ## Applied Insight // 오차율 0px의 밀착 정렬과 가독성 가이드라인 충족
 
@@ -70,6 +119,8 @@ flowchart TD
   - As-Is: 원본 코드 뷰 확인 불가능
   - To-Be: 상부 속성창을 통한 다이어그램과 원시 코드 간의 즉각 토글
   - 개선 효과: 코드 탐색 편의성 200% 증가
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // 외곽 프레임 조율과 다국어 분리 관리 오버헤드
 

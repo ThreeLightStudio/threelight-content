@@ -15,8 +15,49 @@ topics:
   - "typography"
   - "reflow"
   - "tailwind"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Narrative Note"
+    order: 3
+    tags:
+      - "Incident"
+      - "Accessibility"
+      - "Typography"
+      - "Reflow"
+      - "Tailwind"
+    narrative: "The story behind resolving readability barriers introduced by simple style duplication and designing a precise typography scale resilient at 200% zoom."
+  record:
+    atlasTime: "Studio System initial record / Readability optimization stage"
+    actualWork: "Realigned Tailwind CSS font scales and color contrasts based on accessibility research, applying rem-based elastic layout reflows"
+    remainingCost: "The ongoing coordination cost between aesthetic design and high contrast (Contrast AA), alongside the transitional dual-validation cost between WCAG 2.2 boundaries and future APCA standards"
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Accessibility Research Initiative"
+  blocks:
+    -
+      id: "incident-003-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-003-narrative -->
+
 ## Incident Log 003 // Why We Apply International Standards Instead of Just Copying Notion Style
 
 Initially, we planned to adopt Notion's minimalist UI style exactly as-is to minimize the resources spent on development and text styling. Notion's signature wide margins and muted gray text offered a clean, calm impression with minimal effort, making it seem like a suitable choice for saving design costs early on.
@@ -24,6 +65,8 @@ Initially, we planned to adopt Notion's minimalist UI style exactly as-is to min
 However, we ran into clear limitations when inspecting the actual rendered screens. On mobile devices outdoors in bright sunlight or for low-vision readers, the muted gray text severely degraded readability. A style adopted purely to conserve resources had become a barrier that blocked certain visitors from accessing information.
 
 We believed this portfolio site had to preserve its aesthetic qualities while equally guaranteeing readability to every single visitor. Consequently, we discarded the simple copy-paste approach and made an architectural decision to optimize web text accessibility based on WCAG 2.2 and the next-generation APCA perceptual contrast models.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Implementing Relative-Unit Reflow and Quantitative Contrast Defenses
 
@@ -43,6 +86,8 @@ flowchart TD
   B --> D["Force High Contrast Correction<br/>Min Contrast: #737373 (4.5:1)"]
   C --> E["Allow Lighter Gray (Muted)<br/>Min Contrast: #9B9B9B (3:1)"]
 ```
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Design Constraints and Validation Costs from Readability Standards Compliance
 

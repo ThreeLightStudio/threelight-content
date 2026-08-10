@@ -110,6 +110,42 @@ research:
 state of a research model. These are content semantics, not Studio route or
 component settings. Do not add Studio record IDs, UI labels, or route paths.
 
+### Atlas log metadata
+
+Published Atlas records use `type: log` and `series:
+threelight-studio-evolution`. Their `atlas` mapping keeps the editorial and
+record semantics that cannot be recovered from a generic Markdown body:
+
+```yaml
+atlas:
+  territory: frontend-systems
+  roadmap:
+    kind: incident
+    status: completed
+    difficulty: 3
+    type: Narrative Note
+    order: 1
+    tags: [Incident, Branding]
+    narrative: A concise record-specific introduction.
+  record:
+    atlasTime: The Atlas time context for this record.
+    actualWork: The concrete work represented by this record.
+    remainingCost: The known remaining cost or follow-up.
+    relatedLayers: [surface, display]
+  relatedDocuments: [QZL4K7a4]
+  appliedProjectLabels: [ThreeLight Studio Body]
+  blocks:
+    - id: incident-001-narrative
+      type: narrative
+      format: markdown
+```
+
+`territory`, roadmap structure, related layers, related document IDs, and
+block IDs/types/formats are shared by language variants. The narrative,
+record text, and applied-project labels may be language-specific. Each block
+in the body begins with `<!-- threelight-atlas-block:<id> -->`; this is a
+stable structural marker, not a Studio route or component instruction.
+
 ### Research document body
 
 For `type: research`, use the established heading shown for each semantic

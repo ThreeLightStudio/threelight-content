@@ -18,8 +18,58 @@ topics:
   - "typography"
   - "conversion"
   - "app-release"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Lab Note"
+    order: 16
+    tags:
+      - "Incident"
+      - "Ideas Lab"
+      - "MapBridge"
+      - "Landing"
+      - "Mobile"
+      - "Typography"
+      - "Conversion"
+      - "App Release"
+    narrative: "아이디어 목록의 한 항목을 공개 배포된 제품 흐름으로 끌어올리면서, 앱 배포 전 모바일 접근성 하한선까지 함께 고정한 기록입니다."
+  record:
+    atlasTime: "Ideas Lab의 MapBridge 항목이 설명 카드에서 공개 배포된 서비스와 앱 배포 준비 흐름으로 넘어간 시점"
+    actualWork: "Ideas Lab의 MapBridge 항목(`/lab/ideas/idea-mapbridge`)에 정적 랜딩 HTML을 연결하고, 공개 웹 서비스([mapbridge.threelight-studio.com](https://mapbridge.threelight-studio.com/)) 배포 맥락과 앱 배포 준비 상태를 문서화했습니다. 동시에 모바일 compact typography density 리서치와 이슈를 남겨 공유 UI가 앱 화면에서 과밀해지지 않도록 기준을 세웠습니다."
+    remainingCost: "웹 서비스는 배포되었지만 앱 배포 전에는 실제 지도 텍스트 파싱, 단축 링크 처리, 모바일 공유 확장, density token의 프로덕션 컴포넌트 적용을 계속 검증해야 합니다."
+    relatedLayers:
+      - "surface"
+      - "observation"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+    - "Ideas Lab"
+    - "MapBridge"
+    - "Landing Page"
+    - "Mobile Density"
+    - "Conversion"
+    - "App Release"
+  blocks:
+    -
+      id: "incident-017-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "mapbridge-density-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "mapbridge-density-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-017-narrative -->
+
 ## Incident Log 017 // Ideas Lab의 지도 변환 아이디어를 배포 가능한 제품 흐름으로 압축하다
 
 이 기록은 갑자기 독립 제품 MapBridge를 소개하는 글이 아니라, [Ideas Lab](https://threelight-studio.com/lab/ideas)에 쌓아 둔 검증 대상 중 하나가 실제 배포 흐름으로 넘어간 사건입니다. 내부 실험의 시작점은 [MapBridge 아이디어 상세](https://threelight-studio.com/lab/ideas/idea-mapbridge)에 남아 있고, 공개 웹 서비스는 [mapbridge.threelight-studio.com](https://mapbridge.threelight-studio.com/)에 배포되었습니다. 다음 단계로는 앱 배포를 준비하고 있습니다.
@@ -33,6 +83,8 @@ MapBridge의 출발점은 단순합니다. 친구는 네이버 지도 링크를 
 중심 질문은 다음이었습니다.
 **'아이디어 목록에서 출발한 실험을 공개 웹 서비스와 앱 배포 준비 단계로 옮길 때, 사용자가 문제와 해결책을 한 화면에서 이해할 만큼 충분히 구체적인 제품 장면을 만들 수 있을까?'**
 
+<!-- threelight-atlas-block:mapbridge-density-technical -->
+
 ## Technical Explanation // Ideas preview, 공개 배포, 모바일 density 기준의 동시 설계
 
 구현은 세 층으로 나누었습니다.
@@ -42,6 +94,8 @@ MapBridge의 출발점은 단순합니다. 친구는 네이버 지도 링크를 
 둘째, 공개 웹 서비스는 [mapbridge.threelight-studio.com](https://mapbridge.threelight-studio.com/)에 배포된 상태로 문서화했습니다. Atlas 글에서는 내부 실험 경로와 공개 배포 경로를 함께 링크해, 독자가 MapBridge를 맥락 없이 갑자기 만나는 느낌을 줄였습니다.
 
 셋째, 앱 배포 준비를 위해 `_docs/research/mapbridge_mobile_typography_density_self_research.md`와 `ISSUE-052`에 compact density 기준을 남겼습니다. 핵심은 의미 있는 텍스트를 14px 아래로 내리지 않고, 제목, 본문, 버튼 라벨, 결과 카드 padding을 함께 조정하는 것입니다.
+
+<!-- threelight-atlas-block:mapbridge-density-cost -->
 
 ## Remaining Cost // 웹 배포 이후 앱 배포 전까지의 검증 비용
 

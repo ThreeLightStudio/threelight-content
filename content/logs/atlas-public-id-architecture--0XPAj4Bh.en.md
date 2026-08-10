@@ -15,8 +15,61 @@ topics:
   - "routing"
   - "content-management"
   - "identity"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Lab Note"
+    order: 9
+    tags:
+      - "Incident"
+      - "Data Architecture"
+      - "Routing"
+      - "Content Management"
+      - "Identity"
+    narrative: "A session log on dismantling the early title-as-address-and-filename model, separating internal IDs, public URL IDs, createdAt ordering, and human-readable JSON filenames for long-term Atlas operation."
+  record:
+    atlasTime: "Atlas Incident Archive identity system refactor point"
+    actualWork: "Added uid/publicId/slug and createdAt/updatedAt to Atlas nodes, then moved URLs and JSON filenames to the slug-publicId format"
+    remainingCost: "The operating cost of strengthening the writing workflow and validation so future records do not miss publicId, createdAt, or filename rules"
+    relatedLayers:
+      - "surface"
+      - "lower"
+      - "core"
+  relatedDocuments:
+    - "xjQyUWtT"
+    - "emdvOgPl"
+  appliedProjectLabels:
+    - "Atlas Incident Archive"
+    - "Structured JSON Content"
+    - "Public ID Core Foundation"
+  blocks:
+    -
+      id: "atlas-public-id-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "atlas-public-id-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "atlas-public-id-as-is-to-be"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "atlas-public-id-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "atlas-public-id-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:atlas-public-id-narrative -->
+
 ## Incident Log 009 // Separating Titles From Addresses
 
 Atlas began with a very simple shape. An `id` naturally derived from the title became the URL, and the JSON filename used almost the same value. When the archive had only a few records, this was fast and intuitive. The issue appeared once the records began to grow.
@@ -24,6 +77,8 @@ Atlas began with a very simple shape. An `id` naturally derived from the title b
 If multiple posts cover similar themes, or if we later want to improve a title, the address and filename start moving together. A title is copy for readers, a URL is a shared address, and a filename is a storage handle for us. When those three move as one body, even a small wording change becomes a structural change.
 
 So we started treating Atlas as a record system that must keep growing. Titles should be editable, files should remain easy to find, and internal links should stay immovable. This session was about placing that rule into real code and data.
+
+<!-- threelight-atlas-block:atlas-public-id-technical -->
 
 ## Technical Explanation // Dividing uid, publicId, slug, and createdAt
 
@@ -34,6 +89,8 @@ The core of this change was not simply adding another identifier. It was dividin
 `slug` is the human-readable address hint. The final URL node segment and JSON filename now both use `slug-publicId`. For example, this record's filename is `atlas-public-id-architecture-0XPAj4Bh.json`, and the URL uses the same node segment.
 
 We also settled the latest-record ordering rule. `updatedAt` is useful for maintenance and wording changes, but if lists use it, a small copy edit can push an old article to the top. So `_LATEST_RECORDS` and the featured document now sort by `createdAt`, using `order` only as a tie-breaker inside the same date.
+
+<!-- threelight-atlas-block:atlas-public-id-as-is-to-be -->
 
 ## As-Is / To-Be // Practical Example of Separating Title, URL, and Filename
 
@@ -63,6 +120,8 @@ Effect: title edits no longer shake internal links or public addresses
 
 The point is not to show UUIDs to users. The point is to separate the short public ID from the internal tracking ID. That keeps URLs readable, filenames searchable, and internal links durable.
 
+<!-- threelight-atlas-block:atlas-public-id-insight -->
+
 ## Applied Insight // Filenames Use slug-publicId, Not UUID
 
 There were two main filename candidates. One was using the UUID directly, and the other was using the same `slug-publicId.json` shape as the URL node segment.
@@ -70,6 +129,8 @@ There were two main filename candidates. One was using the UUID directly, and th
 UUID filenames almost eliminate collisions, but they carry no meaning when a human searches through files. Pure slug filenames are readable, but they collide again when titles or themes overlap. `slug-publicId.json` became the balance point. A human can immediately infer what the file contains, while publicId prevents duplicate-title collisions.
 
 This decision gives Atlas four layers. The display title can change freely, `slug` acts as the readable hint, `publicId` safely distinguishes URLs and filenames, and `uid` fixes internal relationships. Titles, URLs, filenames, and internal links no longer pull each other around.
+
+<!-- threelight-atlas-block:atlas-public-id-cost -->
 
 ## Remaining Cost // Validation and Writing Routine
 

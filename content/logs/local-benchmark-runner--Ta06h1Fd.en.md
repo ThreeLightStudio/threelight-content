@@ -16,8 +16,54 @@ topics:
   - "skeleton-loader"
   - "telemetry"
   - "cli"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Lab Note"
+    order: 7
+    tags:
+      - "Incident"
+      - "Multi-Threading"
+      - "Web Worker"
+      - "Skeleton Loader"
+      - "Telemetry"
+      - "CLI"
+    narrative: "A memoir on conquering single-thread barriers to lock an optimal 60fps render rate and executing vertical CLI layout calibrations alongside a zero-shift skeleton loader."
+  record:
+    atlasTime: "This Conversation Session / Core Runtime Async Parallelization & Telemetry Dashboard Optimization Stage"
+    actualWork: "Architected async background benchmark engine via Web Workers, established runtime Blob serialization using fn.toString(), integrated custom pulsing skeleton loader to boost perceived performance, and refactored Playground CLI outputs alongside technical label cleanup"
+    remainingCost: "Lack of diversified real-world mobile runtime telemetry to calibrate benchmark jitter and latency across legacy engines, alongside CSP configuration and lack of build-time type verification"
+    relatedLayers:
+      - "logic"
+      - "surface"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-007-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "applied-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-007-narrative -->
+
 ## Incident Log 007 // Clicking the Run Button Froze My Browser? Conquering Lag via Dynamic Web Workers and Skeleton Loaders
 
 Once we established our agent-friendly algorithm catalog and the 3-level explanation controls, a new spark of ambition surfaced: 'Can we measure execution speeds locally without relying on external compilers?' We asked: 'Why not let readers run the benchmark directly inside this view instead of pushing them to an external Playground link?' We instantly teamed up to turn this concept into a core feature.
@@ -27,6 +73,8 @@ However, running these benchmarks straight in the client triggered a major roadb
 To bypass this thread congestion and strictly defend our fluid 60fps framerate, we decided to dynamically orchestrate background threads using `Web Workers`. To ease the waiting experience during calculating, we built an elegant glassmorphism skeleton loader to bridge the visual transition.
 
 Our custom background benchmark engine and live telemetry dashboard can be directly audited and executed at the [Component Lab & Algorithm Bench (threelight-studio.com/lab/algorithm)](https://threelight-studio.com/lab/algorithm).
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Dynamic Blob Workers via fn.toString() & perceived-speed Skeleton Layouts
 
@@ -55,6 +103,8 @@ flowchart LR
 
 Finally, we addressed narrow UI clipping in the Playground console by rewriting standard `console.table` blocks into monospace vertical bullet lists powered by a custom auto-wrap formatter (`wrapText`). We also refined our terminology, aligning both locales to use the technical 'performance comparison' label instead of the dry financial 'formula' string.
 
+<!-- threelight-atlas-block:applied-insight -->
+
 ## Applied Insight // Projected Targets: Invincible 60fps UI Framerate & Perceived Speed Optimization
 
 By integrating parallel background compute paths with dynamic skeleton layouts, we are targeting key responsive targets:
@@ -78,6 +128,8 @@ By integrating parallel background compute paths with dynamic skeleton layouts, 
   - As-Is State: 'formula' / '산식' (dry, finance-specific labeling)
   - To-Be Design (Actual Integration): 'performance comparison' / '성능 비교' (pristine technical terms)
   - Impact: 100% technical tone consistency achieved
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Browser Jitter Telemetry Collection Costs & CSP Constraints
 

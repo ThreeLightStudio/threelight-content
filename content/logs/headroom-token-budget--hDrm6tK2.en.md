@@ -16,8 +16,65 @@ topics:
   - "headroom"
   - "serena"
   - "context-engineering"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "ai-agent-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Lab Note"
+    order: 1
+    tags:
+      - "Incident"
+      - "Agent Workflow"
+      - "Token Budget"
+      - "Headroom"
+      - "Serena"
+      - "Context Engineering"
+    narrative: "An operations note on splitting context-budget pressure between Headroom compression and Serena semantic code navigation for logs, diffs, and JSON-heavy agent work."
+  record:
+    atlasTime: "Point when the agent workflow started treating context budget as an operating metric"
+    actualWork: "Checked removed tokens and compressed request counts through Headroom stats, documented Serena as the code-navigation layer, and folded seven ISSUE-023 work-session observations into this Atlas record"
+    remainingCost: "The measurement campaign is closed and the cumulative observation summary lives in the Measurement Closeout block. Keep checking headroom_stats around large tasks, but record ad hoc only when needed rather than through a standing issue"
+    relatedLayers:
+      - "observation"
+      - "surface"
+      - "core"
+  relatedDocuments:
+    - "Rn252lwj"
+    - "emdvOgPl"
+    - "0XPAj4Bh"
+  appliedProjectLabels:
+    - "Agent Workflow"
+    - "Headroom"
+    - "Serena"
+    - "Token Budget"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "headroom-token-budget-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-why"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-serena"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-cost"
+      type: "note"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-measurement"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:headroom-token-budget-narrative -->
+
 ## Incident Log 010 // The Context Window Started Needing a Budget
 
 At first, this looked like a small document task. Add one Atlas article, connect it to the roadmap, and pass `bun run check`.
@@ -40,6 +97,8 @@ The reliable observations from this work session are token-level stats, not cost
 
 Headroom stats also print cost estimates, but this record alone does not explain which model price table, exchange-rate assumption, or cache-billing rule was used. Atlas therefore keeps the token observations as the baseline and does not treat the cost estimate as evidence.
 
+<!-- threelight-atlas-block:headroom-token-budget-why -->
+
 ## Technical Explanation // Headroom Reduces Output Volume
 
 Headroom was not introduced only to reduce API cost. The larger reason was to keep working memory cleaner.
@@ -58,6 +117,8 @@ Large files/logs/search results -> compressed summary first -> original can be r
 
 The point is not to throw away the original. The point is to read small first while preserving a route back. Headroom does not replace judgment; it lowers the operating cost of exploration.
 
+<!-- threelight-atlas-block:headroom-token-budget-serena -->
+
 ## Applied Insight // Serena Reduces Where We Need to Read
 
 Serena reduces the same pressure from another direction. If Headroom reduces the token volume of output that already exists, Serena helps identify where the agent should read in the first place.
@@ -72,6 +133,8 @@ For this project, the roles split like this:
 
 In short, Headroom folds the papers already on the desk, while Serena points to the drawer that should be opened. Together they make agent work smaller and more precise, not looser.
 
+<!-- threelight-atlas-block:headroom-token-budget-cost -->
+
 ## Remaining Cost // Savings Cannot Be Measured Only Once
 
 The first baseline (66 requests / 134,234 tokens / 7.3% avg) came from the session right after Incident 010 was written. ISSUE-023 collected `headroom_stats` after large tasks, and the Measurement Closeout block below summarizes that campaign.
@@ -85,6 +148,8 @@ After closing the campaign, the operating rules are:
 - In Atlas records, separate official benchmark claims from session observations.
 
 The standing measurement issue is closed, but context budget should still be recorded and compared like performance budget when needed.
+
+<!-- threelight-atlas-block:headroom-token-budget-measurement -->
 
 ## Measurement Closeout // ISSUE-023 Cumulative Observation Summary
 

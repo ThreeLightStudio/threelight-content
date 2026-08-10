@@ -16,8 +16,61 @@ topics:
   - "refactoring"
   - "json-schema"
   - "clean-code"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "System Protocol"
+    order: 11
+    tags:
+      - "Incident"
+      - "Portfolio"
+      - "React"
+      - "Refactoring"
+      - "JSON Schema"
+      - "Clean Code"
+    narrative: "개별 컴포넌트의 중복 코드를 제거하고 UI 구조와 데이터를 격리하여 유지보수성을 극대화하고 텍스트 접근성을 일괄 보장하는 아키텍처 작업입니다."
+  record:
+    atlasTime: "포트폴리오의 900줄 넘는 복잡한 마크업을 하나의 공통 엔진으로 묶어낸 시점"
+    actualWork: "각 프로젝트 상세 페이지([Miridih](/projects/miridih), [Rendium](/projects/rendium), [ThreeLight Studio](/projects/threelight-studio))의 중복 컴포넌트들을 공통 레이아웃 템플릿과 다이어그램 섹션으로 추상화하고, 선언적 데이터 레지스트리 기반의 통합 렌더링 파이프라인으로 합침"
+    remainingCost: "공통 템플릿을 공유하다 보니 각 프로젝트 페이지에만 들어가는 독특한 디자인(예: 비정형 캔버스 효과 등)을 즉흥적으로 시도하기가 까다로워졌습니다. 새로운 시각 구조가 필요할 때마다 데이터 스키마 타입을 매번 확장해야 하는 제약이 남았습니다."
+    relatedLayers:
+      - "surface"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+    - "Portfolio"
+    - "Layout Engine"
+    - "Refactoring"
+    - "React Architecture"
+  blocks:
+    -
+      id: "project-portfolio-rendering-engine-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-narrative -->
+
 ## Incident Log 012 // 프로젝트 상세 페이지의 900줄짜리 하드코딩 마크업을 지우다
 
 처음 스튜디오 포트폴리오 페이지를 만들 때, 우리는 각 프로젝트의 개성과 고유한 연출을 극대화하고 싶었습니다. [Miridih](https://threelight-studio.com/projects/miridih), [Rendium](https://threelight-studio.com/projects/rendium), [ThreeLight Studio](https://threelight-studio.com/projects/threelight-studio) 본체 페이지가 제각기 다른 마일스톤 흐름과 HUD 레이아웃을 가진 컴포넌트로 구현되었던 것도 그 때문이었습니다.
@@ -29,11 +82,15 @@ series: threelight-studio-evolution
 우리의 고민은 여기서 출발했습니다.
 **'각 프로젝트의 시각적 개성과 브랜드 고유 톤을 희생하지 않으면서도, 중복 마크업을 완전히 제거하고 데이터 중심의 렌더링 엔진으로 통일할 수 있을까?'**
 
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-technical -->
+
 ## Technical Explanation // 선언적 스키마 설계와 공통 컴포넌트 레지스트리
 
 우리는 개별 프로젝트 컴포넌트들에서 완전히 UI 렌더링 코드를 도려내기로 했습니다. 대신 프로젝트의 모든 상세 사양을 다국어(ko/en)를 지원하는 선언적 JSON 객체(공통 프로젝트 데이터 레지스트리)로 정의했습니다.
 
 공통 템플릿 엔진 역할을 할 레이아웃 렌더러와 부가 파츠 모듈을 설계하여, 헤더 영역, 성과 카드, 마일스톤 본문, 타임라인 및 HUD 등을 데이터의 형태에 따라 조건부로 렌더링하는 파이프라인을 구축했습니다. 이를 통해 포트폴리오의 일관성과 타이포그래피 규칙을 일괄 제어할 수 있는 중간 레이어를 확보했습니다.
+
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-diagram -->
 
 ## System Diagram // 데이터 기반 포트폴리오 렌더링 아키텍처
 
@@ -55,11 +112,15 @@ sequenceDiagram
   Note over S: 헤더, 마일스톤 아티클,<br/>성과 카드, 다이어그램 동적 렌더링
 ```
 
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-insight -->
+
 ## Applied Insight // 라인 수 90% 절감과 유지보수 확장성 확보
 
 이 리팩토링의 가장 큰 결실은 성능 향상과 코드 가독성의 비약적인 개선이었습니다. 개별 프로젝트 마크업 코드 라인 수 평균 90% 이상 절감(기존 900여 줄에서 70여 줄로 축소) 및 중복 UI 로직 감소와 컴포넌트 재사용성을 대폭 확보했습니다.
 
 또한 공통 렌더러가 텍스트 스타일과 여백 규칙을 일괄 관리하므로, 텍스트 가독성 가이드라인(14px 미만 금지 등)을 전역적으로 강제하기가 훨씬 수월해졌습니다. 이제 데이터만 추가하면 새로운 프로젝트 상세 페이지를 단 5분 만에 만들 수 있게 되었습니다.
+
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-cost -->
 
 ## Remaining Cost // 템플릿의 일반화와 개별 연출의 타협점
 

@@ -16,8 +16,62 @@ topics:
   - "xss"
   - "parser"
   - "security"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "System Protocol"
+    order: 14
+    tags:
+      - "Incident"
+      - "Markdown"
+      - "Mermaid"
+      - "XSS"
+      - "Parser"
+      - "Security"
+    narrative: "보안과 표현력의 균형을 위해 공통 MarkdownRenderer 관문을 구축하고 디자인 시스템과 연동해 가독성을 보장하는 기록입니다."
+  record:
+    atlasTime: "글을 렌더링할 때 임의 HTML 태그 사용을 걸러내고, 다이어그램과 표 구문을 커스텀 React 컴포넌트로 바꾸어 출력하도록 정비한 시점"
+    actualWork: "공통 마크다운 렌더러를 전면 개편하여 임의 HTML 출력을 비활성화하고, 다이어그램 블록과 가로 스크롤 표 기능을 마크다운 문법 구조에 1:1 매핑함"
+    remainingCost: "다이어그램 패키지로 인한 초기 JS 번들 크기 증가를 막기 위해 향후 비동기 지연 로딩(dynamic import) 및 렌더링 지연 로더 아키텍처를 점검해야 합니다."
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+    - "Markdown"
+    - "Mermaid"
+    - "Security"
+    - "UI Optimization"
+  blocks:
+    -
+      id: "markdown-renderer-security-and-diagrams-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-narrative -->
+
 ## Incident Log 015 // 마크다운의 컴포넌트 스위칭과 안전한 텍스트 렌더링
 
 Atlas와 Changelog를 작성할 때, 우리는 시각적 가독성을 한층 더 올리고 싶었습니다. 특히 흐름을 설명하기 위한 Mermaid 다이어그램이나 표(Table)는 마크다운 안에서 동적으로 표현되어야 했습니다.
@@ -27,6 +81,8 @@ Atlas와 Changelog를 작성할 때, 우리는 시각적 가독성을 한층 더
 이를 풀기 위한 중심 질문은 다음과 같았습니다.
 **'보안 위협이 되는 임의 HTML 입력을 원천 차단하면서도, 다이어그램과 표 같은 풍부한 요소를 검증된 리액트 컴포넌트 조합으로 어떻게 안전하게 렌더링할 것인가?'**
 
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-technical -->
+
 ## Technical Explanation // AST 파싱 스위칭 및 커스텀 컴포넌트 격리
 
 우리는 마크다운 렌더링을 일관되게 제어하는 공통 마크다운 렌더러를 설계했습니다.
@@ -34,6 +90,8 @@ Atlas와 Changelog를 작성할 때, 우리는 시각적 가독성을 한층 더
 첫째, 마크다운 내부에서 임의의 HTML 태그 해석을 원천 차단했습니다. HTML 파싱 플러그인을 배제하여 마크다운이 오직 문자열과 마크다운 문법으로만 안전하게 해석되도록 묶고, 표준 마크다운 태그들은 공통 타이포그래피 컴포넌트(제목, 본문, 인라인 코드 등)로 1:1 연결했습니다.
 
 둘째, HTML 마크업 대신 표준 코드 펜스(mermaid)와 GFM 표 문법을 사용하도록 하고, 렌더러가 이를 파싱하는 과정에서 리액트 전용 컴포넌트(대화형 다이어그램 블록, 반응형 표 컴포넌트)로 동적으로 바꿔 끼우도록 구조를 짰습니다.
+
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-diagram -->
 
 ## System Diagram // 마크다운 렌더링 파이프라인 구조
 
@@ -62,6 +120,8 @@ sequenceDiagram
   end
 ```
 
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-insight -->
+
 ## Applied Insight // 100% 접근성 준수와 컴포넌트 매핑 일괄 제어
 
 마크다운 렌더링의 통합 관문 구축으로 이뤄낸 결과는 뚜렷했습니다.
@@ -70,6 +130,8 @@ sequenceDiagram
 - **임의 HTML 주입 차단**: **100%** (HTML 파싱 기능을 배제하고 표준 마크다운 구문으로만 해석)
 
 이제 글 작성자는 일반적인 마크다운 문법에 맞춰 문서를 작성하기만 하면, 자동으로 모바일 반응형 가로 스크롤과 라이트/다크 테마가 적용된 다이어그램 및 표를 화면에 그려낼 수 있게 되었습니다.
+
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-cost -->
 
 ## Remaining Cost // 렌더러 비대화와 3rd Party 라이브러리 번들 크기
 

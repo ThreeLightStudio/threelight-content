@@ -16,8 +16,62 @@ topics:
   - "linter"
   - "accessibility"
   - "build-pipe"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "System Protocol"
+    order: 12
+    tags:
+      - "Incident"
+      - "AST"
+      - "TypeScript"
+      - "Linter"
+      - "Accessibility"
+      - "Build Pipe"
+    narrative: "수동 리뷰 대신 AST 파서를 사용하여 가독성 가이드라인을 원천 자동 검증하고 배포 실패율을 낮추는 린팅 아키텍처 작업입니다."
+  record:
+    atlasTime: "텍스트 접근성 검사를 사람이 직접 하던 코드 리뷰에서 AST 기반 정적 검사기로 전환한 시점"
+    actualWork: "추상 구문 트리(AST) 분석을 적용한 가독성 검증 도구를 만들어, JSX 소스 상에 날것으로 방치된 텍스트와 금지된 폰트 크기 클래스를 자동으로 탐지하고 빌드를 제한함"
+    remainingCost: "정적 분석 규칙이 검사 제외 대상 파일 목록(화이트리스트)에 수동으로 의존하고 있어, 외부 UI 라이브러리를 새로 들여올 때마다 오탐지를 막기 위한 예외 처리 부담이 있습니다."
+    relatedLayers:
+      - "surface"
+      - "observation"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+    - "Accessibility"
+    - "Linter"
+    - "AST"
+    - "Quality Assurance"
+  blocks:
+    -
+      id: "text-accessibility-ast-linter-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "text-accessibility-ast-linter-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "text-accessibility-ast-linter-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "text-accessibility-ast-linter-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "text-accessibility-ast-linter-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:text-accessibility-ast-linter-narrative -->
+
 ## Incident Log 013 // 디자인 시스템 텍스트 접근성을 정적 분석으로 감시하다
 
 우리는 모든 정보가 모두에게 명확히 전달되어야 한다는 철학을 지키기 위해, 텍스트 크기를 최소 14px로 유지하고 저대비 폰트 조합을 제한하는 엄격한 텍스트 접근성 규칙을 세웠습니다.
@@ -27,11 +81,15 @@ series: threelight-studio-evolution
 우리의 고민은 여기서 출발했습니다.
 **'런타임 성능 저하 없이, 그리고 사람의 실수에 의존하지 않고, 디자인 시스템 텍스트 접근성 가이드를 소스 코드 레벨에서 완벽하게 자동 검증할 수는 없을까?'**
 
+<!-- threelight-atlas-block:text-accessibility-ast-linter-technical -->
+
 ## Technical Explanation // 추상 구문 트리(AST)를 활용한 JSX 검증
 
 우리는 단순히 텍스트 파일을 정규식으로 읽는 수준을 넘어, 소스 코드의 문법 구조를 완벽히 이해하는 AST(Abstract Syntax Tree) 분석 도구를 만들었습니다.
 
 TSX/JSX 파일의 파스 트리를 분석하고, 디자인 시스템이 정의한 지정 텍스트 컴포넌트(`TextDisplay`, `TextHeading`, `TextBody` 등) 바깥에서 날것으로 정의된 텍스트 노드(`JSXText`)를 잡아내도록 짰습니다. 또한 Tailwind 클래스에서 `text-xs`나 `text-muted-ghost`처럼 가이드라인에 위배되는 스타일 토큰 조합이 속성에 포함되어 있는지 감지하여 빌드 전에 빌드 에러를 내도록 조치했습니다.
+
+<!-- threelight-atlas-block:text-accessibility-ast-linter-diagram -->
 
 ## System Diagram // 정적 검사 파이프라인 흐름
 
@@ -59,11 +117,15 @@ sequenceDiagram
   G-->>D: 6. 최종 린트 결과 피드백 및<br/>빌드 차단 (에러 발생 시)
 ```
 
+<!-- threelight-atlas-block:text-accessibility-ast-linter-insight -->
+
 ## Applied Insight // 0ms의 오버헤드로 보장하는 가독성
 
 정적 분석 도입 이후의 효과는 대단했습니다. 검사 런타임 오버헤드는 0ms로 아무런 부담이 없었고, 체크되지 않은 위반이 배포되는 경로를 원천 차단하여 위반 누출을 0건으로 막았습니다.
 
 이 정적 분석기는 단순한 강제를 넘어, 에이전트가 코드를 짤 때 접근성 사양을 스스로 학습하고 수정하는 훌륭한 피드백 루프 역할을 하고 있습니다.
+
+<!-- threelight-atlas-block:text-accessibility-ast-linter-cost -->
 
 ## Remaining Cost // 정적 파싱의 한계와 화이트리스트 관리
 

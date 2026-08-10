@@ -16,8 +16,65 @@ topics:
   - "headroom"
   - "serena"
   - "context-engineering"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "ai-agent-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Lab Note"
+    order: 1
+    tags:
+      - "Incident"
+      - "Agent Workflow"
+      - "Token Budget"
+      - "Headroom"
+      - "Serena"
+      - "Context Engineering"
+    narrative: "에이전트가 읽는 로그, diff, JSON 문서가 컨텍스트 예산을 빠르게 태우는 문제를 Headroom 압축층과 Serena의 의미 기반 코드 탐색으로 나누어 다룬 운영 기록입니다."
+  record:
+    atlasTime: "에이전트 작업 환경의 컨텍스트 예산을 실제 운영 지표로 보기 시작한 시점"
+    actualWork: "Headroom 통계로 제거 토큰 수와 압축 요청 수를 확인하고, Serena를 코드 탐색 레이어로 정리한 뒤 ISSUE-023에서 7개 작업 세션의 누적 관측치를 Atlas에 반영함"
+    remainingCost: "측정 캠페인은 종료됐고 누적 관측 요약은 본문 Measurement Closeout 블록에 남김. 큰 작업 전후 headroom_stats 확인 습관은 유지하되, 별도 이슈 없이 필요할 때만 기록함"
+    relatedLayers:
+      - "observation"
+      - "surface"
+      - "core"
+  relatedDocuments:
+    - "Rn252lwj"
+    - "emdvOgPl"
+    - "0XPAj4Bh"
+  appliedProjectLabels:
+    - "Agent Workflow"
+    - "Headroom"
+    - "Serena"
+    - "Token Budget"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "headroom-token-budget-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-why"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-serena"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-cost"
+      type: "note"
+      format: "markdown"
+    -
+      id: "headroom-token-budget-measurement"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:headroom-token-budget-narrative -->
+
 ## Incident Log 010 // 작업하다 보니 컨텍스트 창도 예산처럼 관리해야 했습니다
 
 처음에는 단순한 문서 추가 작업처럼 보였습니다. Atlas 글 하나를 더 붙이고, 기존 roadmap에 연결하고, `bun run check`만 통과시키면 끝날 것 같았습니다.
@@ -40,6 +97,8 @@ series: threelight-studio-evolution
 
 Headroom 통계에는 비용 추정치도 함께 표시되지만, 그 값은 어떤 모델 가격표와 환율, 캐시 과금 기준을 적용했는지 이 기록만으로 검증하기 어렵습니다. 그래서 Atlas에는 비용 절감 주장을 남기지 않고, Headroom이 직접 보고한 토큰 관측치만 기준선으로 남깁니다.
 
+<!-- threelight-atlas-block:headroom-token-budget-why -->
+
 ## Technical Explanation // Headroom은 출력의 부피를 줄입니다
 
 Headroom을 적용한 이유는 단순히 결제 금액을 줄이기 위해서가 아닙니다. 더 큰 이유는 작업 기억을 덜 어지럽히기 위해서입니다.
@@ -58,6 +117,8 @@ To-Be
 
 핵심은 원본을 버리는 것이 아닙니다. 먼저 작게 보고, 필요할 때 되돌아가는 경로를 남기는 것입니다. 그래서 Headroom은 판단을 대신하는 도구가 아니라, 탐색 비용을 낮추는 운영 장치에 가깝습니다.
 
+<!-- threelight-atlas-block:headroom-token-budget-serena -->
+
 ## Applied Insight // Serena는 읽을 위치를 줄입니다
 
 Serena는 Headroom과 같은 문제를 다른 방향에서 줄입니다. Headroom이 이미 나온 출력의 토큰 부피를 줄인다면, Serena는 애초에 어느 코드를 읽어야 하는지 더 정확히 찾게 해줍니다.
@@ -72,6 +133,8 @@ Serena는 Headroom과 같은 문제를 다른 방향에서 줄입니다. Headroo
 
 즉, Headroom은 책상 위에 올라온 종이를 접어 주고, Serena는 어느 서랍을 열어야 하는지 알려줍니다. 이 둘을 같이 쓰면 에이전트 작업은 더 느슨해지는 것이 아니라 더 작은 단위로 정확하게 움직입니다.
 
+<!-- threelight-atlas-block:headroom-token-budget-cost -->
+
 ## Remaining Cost // 절감률은 한 번 보고 끝낼 수 없습니다
 
 첫 기준선(66회 / 134,234 tokens / 7.3% avg)은 Incident 010 작성 직후 한 세션 관측치였습니다. ISSUE-023에서는 큰 작업마다 `headroom_stats`를 남겨 표본을 모았고, 그 결과는 아래 Measurement Closeout 블록에 종합했습니다.
@@ -85,6 +148,8 @@ Serena는 Headroom과 같은 문제를 다른 방향에서 줄입니다. Headroo
 - Atlas 기록에는 공식 벤치마크와 세션 관측치를 분리해서 적는다.
 
 별도 측정 이슈는 닫았지만, 컨텍스트 예산은 성능 예산처럼 필요할 때 다시 기록하고 비교하는 습관은 유지합니다.
+
+<!-- threelight-atlas-block:headroom-token-budget-measurement -->
 
 ## Measurement Closeout // ISSUE-023 누적 관측 요약
 

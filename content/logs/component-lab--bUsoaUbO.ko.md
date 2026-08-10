@@ -15,8 +15,49 @@ topics:
   - "aesthetics"
   - "scaling-engine"
   - "headless"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Narrative Note"
+    order: 2
+    tags:
+      - "Incident"
+      - "Sandbox"
+      - "Aesthetics"
+      - "Scaling Engine"
+      - "Headless"
+    narrative: "외부 스토리북 패키지 도입의 유지보수 부담을 거부하고 스튜디오 전용 상태 워크벤치와 실시간 CSS 스케일 배율 축소 엔진을 직접 빌딩한 기록입니다."
+  record:
+    atlasTime: "Studio System 초기 기록 / Component Lab 활성화 단계"
+    actualWork: "외부 도구의 의존성 없이 로컬 렌더링 검증이 가능한 헤드리스 워크벤치 설계 및 CSS Scale 기반 뷰포트 배율 엔진 구현"
+    remainingCost: "스튜디오 전용 컴포넌트 명세와 실제 코드의 이중 관리 부담 및 동일 DOM 내 렌더링으로 인한 스타일 격리 한계"
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Component Lab Sandbox"
+  blocks:
+    -
+      id: "incident-002-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-002-narrative -->
+
 ## Incident Log 002 // 무겁고 느린 외부 도구 대신 빌트인 스토리북을 선택한 이유
 
 GNB 헤더나 언어 전환기처럼 화면 최상단에 고정되어 사이트 전반의 흐름을 좌우하는 공통 컴포넌트들을 설계하면서 심각한 번거로움을 겪었다. 이 컴포넌트들은 다른 여러 페이지들의 상태 및 레이아웃에 깊게 얽혀 있었기 때문에, 스타일을 미세 조정하거나 반응형 브레이크포인트에 따른 인터랙션을 독립적으로 테스트하기가 매우 어려웠다.
@@ -26,6 +67,8 @@ GNB 헤더나 언어 전환기처럼 화면 최상단에 고정되어 사이트 
 이 기록은 무거운 상용 도구에 의존하는 대신 스튜디오 본체 내부에서 완전히 독립적으로 동작하도록 설계된 가벼운 컴포넌트 연구실(Component Lab)을 구축해 나간 비하인드 스토리다.
 
 이 빌트인 스토리북의 실제 동작과 사양은 스튜디오 콘솔의 [컴포넌트 연구실(threelight-studio.com/lab)](https://threelight-studio.com/lab)에서 직접 가변 속성을 제어하며 테스트해 보실 수 있습니다.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // 헤드리스 상태 관리와 CSS Scale 축소 엔진 구현
 
@@ -57,6 +100,8 @@ flowchart TD
   GS -->|Grid/Glow 연동| LP
   PH --> LP
 ```
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Vanilla 마크업 명세 이중 관리와 DOM 격리의 한계
 

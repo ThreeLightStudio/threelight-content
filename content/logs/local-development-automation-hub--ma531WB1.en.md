@@ -16,8 +16,61 @@ topics:
   - "bun"
   - "agent"
   - "dx"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "ai-agent-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "System Protocol"
+    order: 13
+    tags:
+      - "Incident"
+      - "Automation"
+      - "CLI"
+      - "Bun"
+      - "Agent"
+      - "DX"
+    narrative: "An operation engineering record that reduces the agent's cognitive load for rule learning and blocks synchronization errors during collaboration by providing CLI tools."
+  record:
+    atlasTime: "Point when agent collaboration guidelines were reinforced from text documentation to an executable CLI automation script hub"
+    actualWork: "Built a suite of automation commands within the local project development toolkit, covering document creation, change detection, timestamp management, roadmap synchronization, and semantic release generation"
+    remainingCost: "As the number of automation script utilities increases, refactoring the script utilities themselves and updating them concurrently with template schema changes are added as maintenance overhead."
+    relatedLayers:
+      - "observation"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+    - "Automation"
+    - "CLI Tool"
+    - "Bun"
+    - "Agent Architecture"
+  blocks:
+    -
+      id: "local-development-automation-hub-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "local-development-automation-hub-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:local-development-automation-hub-narrative -->
+
 ## Incident Log 014 // Providing Executable Automation Tools Instead of Documenting Guidelines
 
 When pair programming with AI agents, the most frequent friction was not code generation itself.
@@ -29,6 +82,8 @@ Developers wrote tighter instruction files (`AGENTS.md`, `README.md`) to prevent
 Our concern was clear:
 **'Instead of documenting rules for agents to read, can we build an ultra-fast CLI automation toolchain that agents can execute without errors?'**
 
+<!-- threelight-atlas-block:local-development-automation-hub-technical -->
+
 ## Technical Explanation // Bun-Powered Ultra-Fast Script Hub and File Lifecycle Control
 
 We built a command toolkit to automate all document management and release processes:
@@ -39,6 +94,8 @@ We built a command toolkit to automate all document management and release proce
 - **Release Packager**: Bumps semantic versions and generates the changelog structure all at once
 
 All of these tools were ported to run on Bun, which is significantly faster than Node.js, maximizing local linting and synchronization feedback loops.
+
+<!-- threelight-atlas-block:local-development-automation-hub-diagram -->
 
 ## System Diagram // Collaborative Workflow via Script Hub
 
@@ -65,11 +122,15 @@ sequenceDiagram
   Q-->>A: 9. Reports check verification passed
 ```
 
+<!-- threelight-atlas-block:local-development-automation-hub-insight -->
+
 ## Applied Insight // Controlling Processes via Tools Instead of Memorizing Rules
 
 By introducing the automation script hub, we dramatically improved the bug rate originating from simple, repetitive document operations: reducing agent context (token) overhead for doc/issue creation by ~50%, and controlling timestamp mismatches and missing syncs to 0%.
 
 As a result, the AI agent controls the development process by actively invoking the provided 'automation tools' rather than 'memorizing' the rules.
+
+<!-- threelight-atlas-block:local-development-automation-hub-cost -->
 
 ## Remaining Cost // Toolchain Maintenance Costs and Schema Coupling
 

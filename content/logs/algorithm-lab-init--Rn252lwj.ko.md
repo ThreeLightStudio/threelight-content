@@ -16,8 +16,54 @@ topics:
   - "adaptive-view"
   - "state"
   - "a11y"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Lab Note"
+    order: 6
+    tags:
+      - "Incident"
+      - "Prompt"
+      - "Agentic UI"
+      - "Adaptive View"
+      - "State"
+      - "A11y"
+    narrative: "AI 파트너와의 제로 프릭션 협업 생산성을 극대화한 프롬프트 스위치보드 설계와, 3단계 숙련도별 동적 제어 필터를 통해 지식 노이즈를 100% 차단해 낸 아키텍처 구축기입니다."
+  record:
+    atlasTime: "이 대화 세션 / Core Runtime 지식 아카이브 및 에이전틱 UI 기본 골격 수립 단계"
+    actualWork: "에이전트와 LLM 이식을 고려한 프롬프트 스위치보드 설계, 사용자 숙련도 맞춤형 3단계 동적 설명 수준 제어판 구현, 알고리즘 실험실 인프라 최초 빌딩"
+    remainingCost: "실제 에이전트 코드 주입의 성공/실패 여부 모니터링 데이터가 부재하여 향후 협동 로그와 체류 분석 데이터를 지속 계측/수집해야 하는 오버헤드, 그리고 다국어 3대 층위 콘텐츠 제작 공수"
+    relatedLayers:
+      - "logic"
+      - "surface"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-006-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "applied-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-006-narrative -->
+
 ## Incident Log 006 // 왜 알고리즘 주소록에 LLM 전용 프롬프트 버튼을 달았을까? 에이전트 시대의 새로운 개발 실험실 구축기
 
 컴포넌트 연구실을 만들고 나니, 또 하나의 깊은 목마름이 찾아왔습니다. 바로 '알고리즘의 재사용성'이었습니다. 새로운 피처를 개발할 때마다 매번 최적의 자료구조를 백지에서 다시 리서치하고 성능 테스트를 돌려보는 일은 피로감이 컸습니다. 웹이나 TypeScript 개발 환경에서 검증된 고성능 알고리즘 스니펫들을 한데 모으고, 이를 실제 개발 상황에 손쉽게 녹여낼 수 있는 정밀한 아카이브인 `AlgorithmLab.tsx`를 설계하기로 마음먹었습니다.
@@ -27,6 +73,8 @@ series: threelight-studio-evolution
 아울러, 지식을 습득하는 방문자의 수준이 모두 다르다는 현실도 아키텍처 설계에 깊은 고민을 안겨주었습니다. 개념만 가볍게 알고 싶은 기획자나 입문자, 즉시 피처를 구현해 내야 하는 실무 개발자, 그리고 미세한 비트 마스킹 캐시 효율까지 고민하는 헤비 시스템 엔지니어가 읽어야 할 정보의 '밀도'는 완전히 달라야 했습니다.
 
 나아가 에이전트와 LLM의 협업 시너지를 정조준한 우리의 정밀한 프롬프트 스위치보드 인터페이스는 [알고리즘 실험실 인덱스(threelight-studio.com/lab/algorithm)](https://threelight-studio.com/lab/algorithm)에서 직접 탐색하고 복사하여 사용해 볼 수 있습니다.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Frictionless 에이전트 연동 프롬프트와 3단계 어댑티브 지식 설계
 
@@ -57,6 +105,8 @@ flowchart TD
 
 이 3대 층위 제어 장치를 통해 정보 피로도(Information Overload)를 완전히 제로로 수렴시켰고, 좁은 가로 폭에서 텍스트가 깨지던 모바일 환경을 위해 14px 이상의 가독성 폰트 스케일을 탄탄하게 만족시켰습니다.
 
+<!-- threelight-atlas-block:applied-insight -->
+
 ## Applied Insight // 지식 장벽 제거와 AI 파트너십 확장의 기대 효과
 
 지능형 프롬프트 장치와 난이도 제어 필터를 수립하면서, 우리는 단기적인 기능 구현을 넘어 장기적인 **두 가지 핵심 기대 효과**를 정조준하고 있습니다.
@@ -79,6 +129,8 @@ flowchart TD
   - As-Is: 설명 카드 및 제어 헤더 내의 저대비 text-xs (12px) 요소 산재
   - To-Be (실제 반영): 전체 14px (text-sm) 이상으로 스케일 상향 및 명확한 포커스 대비 확보
   - 개선 효과: WCAG 가독성 가드라인 완벽 만족
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // 실제 에이전트 결합 성공 데이터 계측 비용 및 다국어 3층 집필 부담
 

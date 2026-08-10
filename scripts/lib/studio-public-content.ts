@@ -92,6 +92,7 @@ export interface StudioMigrationOptions {
   studioRoot: string
   contentDirectory: string
   allowNewProjectIds: boolean
+  reconcileExistingAtlas?: boolean
   now: string
 }
 
@@ -100,6 +101,7 @@ export interface StudioMigrationResult {
   created: string[]
   checked: string[]
   curated: string[]
+  reconciled: string[]
 }
 
 const fail = (message: string): never => {
@@ -433,7 +435,7 @@ const canonicalDocument = (
   status: 'active' | 'published',
   body: string,
   source: string,
-  optional: Pick<Frontmatter, 'date' | 'topics' | 'series'> = {},
+  optional: Frontmatter = {},
 ): ExpectedCanonicalDocument => ({
   relativePath: path.join(directory, canonicalFilename(slug, id, language)),
     frontmatter: {
@@ -543,43 +545,93 @@ const atlasBody = (blocks: unknown, language: Language, source: string): string 
   joinBlocks(
     array(blocks, `${source}.blocks`).map((rawBlock, index) => {
       const block = record(rawBlock, `${source}.blocks[${index}]`)
+      const id = string(block.id, `${source}.blocks[${index}].id`)
       const title = localized(block.title, language, `${source}.blocks[${index}].title`)
       const body = localized(block.body, language, `${source}.blocks[${index}].body`)
       const format = string(block.format, `${source}.blocks[${index}].format`)
-      if (format === 'markdown' || format === 'text') return `${heading(2, title)}\n\n${body}`
-      if (format === 'mermaid') return `${heading(2, title)}\n\n\`\`\`mermaid\n${body}\n\`\`\``
-      if (format === 'code') return `${heading(2, title)}\n\n\`\`\`\n${body}\n\`\`\``
+      const anchor = `<!-- threelight-atlas-block:${id} -->`
+      if (format === 'markdown' || format === 'text') return `${anchor}\n\n${heading(2, title)}\n\n${body}`
+      if (format === 'mermaid') return `${anchor}\n\n${heading(2, title)}\n\n\`\`\`mermaid\n${body}\n\`\`\``
+      if (format === 'code') return `${anchor}\n\n${heading(2, title)}\n\n\`\`\`\n${body}\n\`\`\``
       fail(`unsupported Atlas block format ${format} in ${source}.`)
     }),
   )
 
 const atlasDocuments = (studioRoot: string): ExpectedCanonicalDocument[] => {
   const episodesDirectory = path.join(studioRoot, '_docs/world/episodes')
-  const sourcePaths = fs.readdirSync(episodesDirectory, { withFileTypes: true }).flatMap((entry) => {
+  const sourceEntries = fs.readdirSync(episodesDirectory, { withFileTypes: true }).flatMap((entry) => {
     if (!entry.isDirectory()) return []
     const territoryDirectory = path.join(episodesDirectory, entry.name)
     return fs.readdirSync(territoryDirectory)
       .filter((fileName) => fileName.endsWith('.json'))
       .sort()
-      .map((fileName) => path.join(territoryDirectory, fileName))
+      .map((fileName) => ({ territory: entry.name, sourcePath: path.join(territoryDirectory, fileName) }))
   })
-  if (sourcePaths.length !== 18) fail(`expected 18 Atlas episode sources, found ${sourcePaths.length}.`)
-  const documents: ExpectedCanonicalDocument[] = []
-  for (const sourcePath of sourcePaths) {
+  if (sourceEntries.length !== 18) fail(`expected 18 Atlas episode sources, found ${sourceEntries.length}.`)
+
+  const sources = sourceEntries.map(({ territory, sourcePath }) => {
     const source = readJson(sourcePath)
     const identity = record(source.identity, `${sourcePath}.identity`)
+    const uid = string(identity.uid, `${sourcePath}.identity.uid`)
+    const id = string(identity.publicId, `${sourcePath}.identity.publicId`)
+    if (!isContentId(id)) fail(`${sourcePath} has an invalid canonical Atlas identity.`)
+    return { territory, sourcePath, source, identity, uid, id }
+  })
+  const publicIdByUid = new Map(sources.map(({ uid, id }) => [uid, id]))
+  const documents: ExpectedCanonicalDocument[] = []
+  for (const { territory, sourcePath, source, identity, id } of sources) {
     const meta = record(source.recordMeta, `${sourcePath}.recordMeta`)
     const roadmap = record(source.roadmap, `${sourcePath}.roadmap`)
     const slug = string(identity.slug, `${sourcePath}.identity.slug`)
-    const id = string(identity.publicId, `${sourcePath}.identity.publicId`)
     const createdAt = string(meta.documentCreatedAt, `${sourcePath}.recordMeta.documentCreatedAt`)
     const updatedAt = string(meta.documentUpdatedAt, `${sourcePath}.recordMeta.documentUpdatedAt`)
     const date = string(meta.realDate, `${sourcePath}.recordMeta.realDate`)
-    if (!isContentId(id) || !isTimestamp(createdAt) || !isTimestamp(updatedAt)) {
+    if (!isTimestamp(createdAt) || !isTimestamp(updatedAt)) {
       fail(`${sourcePath} has invalid canonical Atlas identity or timestamps.`)
     }
     const topics = topicsFrom(roadmap.tags, `${sourcePath}.roadmap.tags`)
+    const relatedDocuments = array(source.relatedNodeUids, `${sourcePath}.relatedNodeUids`).map((relatedUid, index) => {
+      const publicId = publicIdByUid.get(string(relatedUid, `${sourcePath}.relatedNodeUids[${index}]`))
+      if (!publicId) fail(`${sourcePath}.relatedNodeUids[${index}] does not reference a migrated Atlas document.`)
+      return publicId
+    })
+    const relatedLayers = array(meta.relatedLayers, `${sourcePath}.recordMeta.relatedLayers`).map((layer, index) =>
+      string(layer, `${sourcePath}.recordMeta.relatedLayers[${index}]`),
+    )
+    const blocks = array(source.blocks, `${sourcePath}.blocks`).map((rawBlock, index) => {
+      const block = record(rawBlock, `${sourcePath}.blocks[${index}]`)
+      return {
+        id: string(block.id, `${sourcePath}.blocks[${index}].id`),
+        type: string(block.type, `${sourcePath}.blocks[${index}].type`),
+        format: string(block.format, `${sourcePath}.blocks[${index}].format`),
+      }
+    })
     for (const language of languages) {
+      const atlas = {
+        territory,
+        roadmap: {
+          kind: string(roadmap.kind, `${sourcePath}.roadmap.kind`),
+          status: string(roadmap.status, `${sourcePath}.roadmap.status`),
+          difficulty: roadmap.difficulty,
+          type: string(roadmap.type, `${sourcePath}.roadmap.type`),
+          order: roadmap.order,
+          tags: array(roadmap.tags, `${sourcePath}.roadmap.tags`).map((tag, index) =>
+            string(tag, `${sourcePath}.roadmap.tags[${index}]`),
+          ),
+          narrative: localized(roadmap.narrative, language, `${sourcePath}.roadmap.narrative`),
+        },
+        record: {
+          atlasTime: localized(meta.atlasTime, language, `${sourcePath}.recordMeta.atlasTime`),
+          actualWork: localized(meta.actualWork, language, `${sourcePath}.recordMeta.actualWork`),
+          remainingCost: localized(meta.remainingCost, language, `${sourcePath}.recordMeta.remainingCost`),
+          relatedLayers,
+        },
+        relatedDocuments,
+        appliedProjectLabels: array(source.appliedProjectLabels, `${sourcePath}.appliedProjectLabels`).map((label, index) =>
+          string(label, `${sourcePath}.appliedProjectLabels[${index}]`),
+        ),
+        blocks,
+      }
       documents.push(
         canonicalDocument(
           'logs',
@@ -594,7 +646,7 @@ const atlasDocuments = (studioRoot: string): ExpectedCanonicalDocument[] => {
           'published',
           atlasBody(source.blocks, language, sourcePath),
           path.relative(studioRoot, sourcePath),
-          { date, topics, series: 'threelight-studio-evolution' },
+          { date, topics, series: 'threelight-studio-evolution', atlas },
         ),
       )
     }
@@ -730,6 +782,7 @@ export const migrateStudioPublicContent = (options: StudioMigrationOptions): Stu
   const created: string[] = []
   const checked: string[] = []
   const curated: string[] = []
+  const reconciled: string[] = []
   const curatedCanonicalDocuments = readCuratedCanonicalDocuments(options.contentDirectory)
   const expectedPaths = new Set(documents.map((document) => document.relativePath))
   for (const curatedPath of curatedCanonicalDocuments.keys()) {
@@ -747,6 +800,11 @@ export const migrateStudioPublicContent = (options: StudioMigrationOptions): Stu
         continue
       }
       if (!documentMatches(filePath, document)) {
+        if (options.reconcileExistingAtlas && document.frontmatter.type === 'log') {
+          atomicWrite(filePath, formatCanonicalDocument(document.frontmatter, document.body))
+          reconciled.push(document.relativePath)
+          continue
+        }
         fail(`canonical document differs from its expected Studio migration result: ${document.relativePath}`)
       }
       checked.push(document.relativePath)
@@ -762,5 +820,5 @@ export const migrateStudioPublicContent = (options: StudioMigrationOptions): Stu
     atomicWrite(filePath, formatCanonicalDocument(document.frontmatter, document.body))
     created.push(document.relativePath)
   }
-  return { documents, created, checked, curated }
+  return { documents, created, checked, curated, reconciled }
 }

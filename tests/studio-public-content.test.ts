@@ -3,7 +3,11 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { canonicalDocumentSha256, parseCanonicalDocument } from '../scripts/lib/content'
+import {
+  canonicalDocumentSha256,
+  formatCanonicalDocument,
+  parseCanonicalDocument,
+} from '../scripts/lib/content'
 import {
   migrateStudioPublicContent,
   renderProjectSections,
@@ -94,10 +98,26 @@ const createStudioFixture = (root: string) => {
       summary: localized(`episode ${index} summary [Lab](/lab/algorithm)`),
       recordMeta: {
         realDate: '2026-06-01',
+        atlasTime: localized('Atlas time'),
+        actualWork: localized('Actual work'),
+        remainingCost: localized('Remaining cost'),
+        relatedLayers: ['surface'],
         documentCreatedAt: '2026-06-01T01:00:00+09:00',
         documentUpdatedAt: '2026-06-02T01:00:00+09:00',
       },
-      roadmap: { title: localized(`episode ${index} title [Lab](/lab/algorithm)`), tags: ['Incident', 'Design System'] },
+      relatedNodeUids: [],
+      appliedProjectLabels: ['ThreeLight Studio Body'],
+      roadmap: {
+        title: localized(`episode ${index} title [Lab](/lab/algorithm)`),
+        description: localized(`episode ${index} description`),
+        narrative: localized(`episode ${index} narrative`),
+        kind: 'incident',
+        status: 'completed',
+        difficulty: 3,
+        tags: ['Incident', 'Design System'],
+        type: 'Narrative Note',
+        order: index,
+      },
       blocks: [
         {
           id: 'incident',
@@ -189,10 +209,16 @@ describe('Studio public-content migration', () => {
       expect(atlas.frontmatter.date).toBe('2026-06-01')
       expect(atlas.frontmatter.status).toBe('published')
       expect(atlas.frontmatter.series).toBe('threelight-studio-evolution')
+      expect(atlas.frontmatter.atlas).toMatchObject({
+        territory: 'frontend-systems',
+        roadmap: { order: 1, narrative: 'KO episode 1 narrative' },
+        blocks: [{ id: 'incident', type: 'narrative', format: 'markdown' }],
+      })
       expect(atlas.frontmatter.title).toContain('https://threelight-studio.com/lab/algorithm')
       expect(atlas.frontmatter.summary).toContain('https://threelight-studio.com/lab/algorithm')
       expect(atlas.body).toContain('[Lab](https://threelight-studio.com/lab/algorithm)')
       expect(atlas.body).not.toMatch(/[ \t]+\n/)
+      expect(atlas.body).toContain('<!-- threelight-atlas-block:incident -->')
       for (let index = 1; index <= 5; index += 1) {
         const typedAtlas = parseCanonicalDocument(
           path.join(contentDirectory, 'logs', `episode-${index}--A00000${String(index).padStart(2, '0')}.ko.md`),
@@ -203,6 +229,33 @@ describe('Studio public-content migration', () => {
       const codeAtlas = parseCanonicalDocument(path.join(contentDirectory, 'logs', 'episode-8--A0000008.ko.md'))
       expect(mermaidAtlas.body).toContain('```mermaid')
       expect(codeAtlas.body).toContain('```\nKO const editor = true')
+
+      const legacyAtlasPath = path.join(contentDirectory, 'logs', 'episode-1--A0000001.ko.md')
+      const legacyAtlas = parseCanonicalDocument(legacyAtlasPath)
+      const legacyFrontmatter = { ...legacyAtlas.frontmatter }
+      delete legacyFrontmatter.atlas
+      fs.writeFileSync(
+        legacyAtlasPath,
+        formatCanonicalDocument(
+          legacyFrontmatter,
+          legacyAtlas.body.replace(/<!-- threelight-atlas-block:[^\n]+ -->\n\n/g, ''),
+        ),
+        'utf8',
+      )
+      expect(() => migrateStudioPublicContent({ ...options, allowNewProjectIds: false })).toThrow(
+        'canonical document differs',
+      )
+      const reconciled = migrateStudioPublicContent({
+        ...options,
+        allowNewProjectIds: false,
+        reconcileExistingAtlas: true,
+      })
+      expect(reconciled.reconciled).toEqual(['logs/episode-1--A0000001.ko.md'])
+      const restoredAtlas = parseCanonicalDocument(legacyAtlasPath)
+      expect(restoredAtlas.frontmatter.id).toBe('A0000001')
+      expect(restoredAtlas.frontmatter.date).toBe('2026-06-01')
+      expect(restoredAtlas.body).toContain('KO episode 1 body')
+      expect(restoredAtlas.body).toContain('<!-- threelight-atlas-block:incident -->')
 
       const check = migrateStudioPublicContent({ ...options, allowNewProjectIds: false })
       expect(check.created).toHaveLength(0)
@@ -317,6 +370,100 @@ describe('Studio public-content migration', () => {
       expect(result.status).not.toBe(0)
       expect(result.stderr).toContain('topics must be an array of lowercase kebab-case strings')
       expect(result.stderr).toContain('series must be a lowercase kebab-case string')
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('rejects Atlas documents whose block anchors do not match their metadata', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'threelight-invalid-atlas-anchor-'))
+    try {
+      const contentDirectory = path.join(root, 'content', 'logs')
+      fs.mkdirSync(contentDirectory, { recursive: true })
+      fs.writeFileSync(
+        path.join(contentDirectory, 'atlas--AaBbCcDd.ko.md'),
+        [
+          '---',
+          'id: AaBbCcDd',
+          'slug: atlas',
+          'type: log',
+          'language: ko',
+          'title: Atlas',
+          'summary: Atlas anchor fixture',
+          'createdAt: "2026-08-11T12:00:00+09:00"',
+          'updatedAt: "2026-08-11T12:00:00+09:00"',
+          'status: published',
+          'date: "2026-08-11"',
+          'series: threelight-studio-evolution',
+          'atlas:',
+          '  territory: frontend-systems',
+          '  roadmap:',
+          '    kind: incident',
+          '    status: completed',
+          '    difficulty: 1',
+          '    type: Narrative Note',
+          '    order: 1',
+          '    tags: [Incident]',
+          '    narrative: Narrative',
+          '  record:',
+          '    atlasTime: Time',
+          '    actualWork: Work',
+          '    remainingCost: Cost',
+          '    relatedLayers: [surface]',
+          '  relatedDocuments: []',
+          '  appliedProjectLabels: []',
+          '  blocks:',
+          '    - id: expected-block',
+          '      type: narrative',
+          '      format: markdown',
+          '---',
+          '<!-- threelight-atlas-block:wrong-block -->',
+          '',
+          '## Block',
+          '',
+          'Body',
+          '',
+        ].join('\n'),
+        'utf8',
+      )
+      const repositoryRoot = path.resolve(import.meta.dir, '..')
+      const result = spawnSync(process.execPath, [path.join(repositoryRoot, 'scripts/check-content.ts')], {
+        cwd: root,
+        encoding: 'utf8',
+      })
+      expect(result.status).not.toBe(0)
+      expect(result.stderr).toContain('Atlas block anchors must follow atlas.blocks order')
+
+      fs.writeFileSync(
+        path.join(contentDirectory, 'atlas--AaBbCcDd.ko.md'),
+        [
+          '---',
+          'id: AaBbCcDd',
+          'slug: atlas',
+          'type: log',
+          'language: ko',
+          'title: Atlas',
+          'summary: Missing metadata fixture',
+          'createdAt: "2026-08-11T12:00:00+09:00"',
+          'updatedAt: "2026-08-11T12:00:00+09:00"',
+          'status: published',
+          'date: "2026-08-11"',
+          'series: threelight-studio-evolution',
+          '---',
+          'Body',
+          '',
+        ].join('\n'),
+        'utf8',
+      )
+      const missingMetadataResult = spawnSync(
+        process.execPath,
+        [path.join(repositoryRoot, 'scripts/check-content.ts')],
+        { cwd: root, encoding: 'utf8' },
+      )
+      expect(missingMetadataResult.status).not.toBe(0)
+      expect(missingMetadataResult.stderr).toContain(
+        'threelight-studio-evolution logs must declare atlas metadata',
+      )
     } finally {
       fs.rmSync(root, { recursive: true, force: true })
     }

@@ -16,8 +16,62 @@ topics:
   - "xss"
   - "parser"
   - "security"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "System Protocol"
+    order: 14
+    tags:
+      - "Incident"
+      - "Markdown"
+      - "Mermaid"
+      - "XSS"
+      - "Parser"
+      - "Security"
+    narrative: "A record of balancing security and expressiveness by establishing a unified MarkdownRenderer gate and linking it with the design system to guarantee readability."
+  record:
+    atlasTime: "Point when security rules and Mermaid/table syntax unified component switching were integrated into Markdown rendering"
+    actualWork: "Completely revamped the shared Markdown renderer, disabling raw HTML and mapping interactive diagram blocks and mobile-optimized table renderers into the Markdown AST elements"
+    remainingCost: "To prevent initial JS bundle growth from the diagram rendering package, dynamic imports and rendering lazy-loader architectures should be inspected in the future."
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+    - "Markdown"
+    - "Mermaid"
+    - "Security"
+    - "UI Optimization"
+  blocks:
+    -
+      id: "markdown-renderer-security-and-diagrams-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "markdown-renderer-security-and-diagrams-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-narrative -->
+
 ## Incident Log 015 // Markdown Component Switching and Safe Text Rendering
 
 When writing Atlas and Changelogs, we wanted to break down the limits of expressiveness. In particular, Mermaid diagrams or Tables explaining structures had to be expressed dynamically within Markdown.
@@ -27,6 +81,8 @@ However, allowing arbitrary HTML or style tag inputs in Markdown introduced XSS 
 The central question we asked was:
 **'How can we completely block arbitrary HTML inputs while safely rendering rich dynamic elements, like diagrams and tables, as a combination of verified React components?'**
 
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-technical -->
+
 ## Technical Explanation // AST Parsing Switching and Custom Component Isolation
 
 We designed a shared Markdown renderer to isolate Markdown rendering under a unified gateway:
@@ -34,6 +90,8 @@ We designed a shared Markdown renderer to isolate Markdown rendering under a uni
 First, we completely blocked arbitrary HTML tag parsing in Markdown. By avoiding HTML parsing plugins, we restricted the Markdown input to be interpreted strictly as strings and Markdown syntax, mapping standard tags 1:1 to typography components (headings, body text, inline codes).
 
 Second, instead of raw HTML markup, we utilize standard code fences (mermaid) and GFM table syntax, implementing dynamic switches to React-only components (interactive diagram blocks and responsive table components) during AST parsing.
+
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-diagram -->
 
 ## System Diagram // Markdown Rendering Pipeline Structure
 
@@ -62,6 +120,8 @@ sequenceDiagram
   end
 ```
 
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-insight -->
+
 ## Applied Insight // 100% Accessibility Compliance and Unified Component Mapping Control
 
 The improvement metrics realized by unifying the Markdown rendering gateway are:
@@ -70,6 +130,8 @@ The improvement metrics realized by unifying the Markdown rendering gateway are:
 - **Arbitrary HTML Block Rate**: **100%** (Blocked HTML parsing plugins, restricting to standard Markdown syntaxes)
 
 Now, authors simply write in standard Markdown, and the system automatically provides them with secure, mobile-friendly scrolling tables and diagrams adapting to light/dark themes.
+
+<!-- threelight-atlas-block:markdown-renderer-security-and-diagrams-cost -->
 
 ## Remaining Cost // Renderer Bloat and Third-Party Bundle Size
 

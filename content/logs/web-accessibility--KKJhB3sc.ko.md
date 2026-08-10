@@ -15,8 +15,49 @@ topics:
   - "typography"
   - "reflow"
   - "tailwind"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "Narrative Note"
+    order: 3
+    tags:
+      - "Incident"
+      - "Accessibility"
+      - "Typography"
+      - "Reflow"
+      - "Tailwind"
+    narrative: "단순한 Notion 스타일 복사가 불러온 가독성 장벽을 해소하고, 200% 기기 확대에서도 탄력적으로 대처하는 정밀한 타이포그래피 스케일을 설계한 이야기입니다."
+  record:
+    atlasTime: "Studio System 초기 기록 / 가독성 최적화 단계"
+    actualWork: "웹 접근성 리서치를 바탕으로 Tailwind CSS 폰트 스케일 및 색상 대비 재조율, rem 기반 탄력적 레이아웃 리플로우 적용"
+    remainingCost: "디자인적 감성과 높은 명도 대비(Contrast AA) 사이의 지속적 검증 조율 비용 및 WCAG 2.2 물리 장어선과 미래 APCA 표준 사이의 과도기적 이중 검사 비용"
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Accessibility Research Initiative"
+  blocks:
+    -
+      id: "incident-003-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-003-narrative -->
+
 ## Incident Log 003 // Notion 스타일을 그대로 적용하는 대신 국제 표준 정책을 적용하는 이유
 
 처음에는 개발 및 텍스트 스타일에 소모되는 리소스를 최소화하기 위해 Notion의 미니멀한 UI 스타일을 그대로 채택하려고 했다. Notion 특유의 넓은 여백과 연한 회색 글씨는 최소한의 작업으로도 깔끔하고 차분한 인상을 주었기 때문에, 초기에 디자인 고도화 비용을 아끼는 데 적합해 보였다.
@@ -24,6 +65,8 @@ series: threelight-studio-evolution
 하지만 실제 웹상에서 렌더링된 화면을 확인하면서 명확한 한계에 부딪혔다. 저시력 사용자나 햇빛이 강한 야외에서 모바일 기기로 탐색할 때 연회색 글씨는 가독성을 심각하게 떨어뜨렸다. 단순히 리소스를 아끼기 위해 채택한 스타일이 일부 방문자에게는 정보에 접근할 수 없게 만드는 '가독성 차단막'이 되었던 것이다.
 
 우리는 포트폴리오 사이트가 미학적 완성도를 유지하면서도, 방문하는 모든 사람에게 정보의 가독성을 동일하게 보장해야 한다고 생각했다. 이에 따라 단순히 특정 스타일을 복사하는 기존 방식을 폐지하고, 정량적으로 입증된 글로벌 표준인 WCAG 2.2와 차세대 인지 명도 가이드라인인 APCA를 바탕으로 텍스트 접근성을 최적화하는 의사결정을 내렸다.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // 상대 단위 기반의 리플로우(Reflow)와 명도 대비 방어선 구축
 
@@ -43,6 +86,8 @@ flowchart TD
   B --> D["색상 고대비 보정 강제<br/>최소 명도비: #737373 (4.5:1)"]
   C --> E["연한 그레이(Muted) 허용<br/>최소 명도비: #9B9B9B (3:1)"]
 ```
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // 가독성 규격 준수로 인한 디자인 제약과 검증 비용
 

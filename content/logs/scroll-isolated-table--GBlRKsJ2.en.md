@@ -15,8 +15,53 @@ topics:
   - "scroll-isolation"
   - "layout"
   - "a11y"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Lab Note"
+    order: 5
+    tags:
+      - "Incident"
+      - "Responsive"
+      - "Scroll Isolation"
+      - "Layout"
+      - "A11y"
+    narrative: "A collaborative memoir of AI and human dev pivoting static viewers to interactive platforms and securing 0px mobile layout drift through decoupled scroll boundaries."
+  record:
+    atlasTime: "This Conversation Session / Surface Layer Responsive Web Engine Advancement Stage"
+    actualWork: "Established architectural philosophy for Mermaid code switchers and table view switchers, implemented Scroll-Isolation markup decoupling to prevent mobile horizontal scroll breaks, and resolved multilingual stacked word-wrap bugs"
+    remainingCost: "Styling coordination overhead to ensure isolated attributes bars and data decks share borders cleanly, and maintenance overhead for managing segregated multilingual i18n keys for system tags"
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-005-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "applied-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-005-narrative -->
+
 ## Incident Log 005 // Finding the Missing Table Attributes Bar on Mobile
 
 Hello. Today, I want to share a layout troubleshooting experience we encountered while refining the project activities table for my personal portfolio.
@@ -24,6 +69,8 @@ Hello. Today, I want to share a layout troubleshooting experience we encountered
 When we first designed this view, our goal was clear. Instead of presenting a passive table, we wanted to give readers control—like switching diagrams to raw code or toggling table density at will. We aimed for an interactive dashboard rather than a static page.
 
 But the moment we tested this design on a mobile screen, we hit an unexpected layout issue. When swiping horizontally to inspect the wide table, the top attributes control panel swept off-screen along with the rows. The very control panel designed to assist navigation became instantly unreachable after a single swipe.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Decoupling Scroll Boundaries: Decoupled Attributes via Scroll-Isolation
 
@@ -42,6 +89,8 @@ flowchart TD
 ```
 
 Additionally, to fix combined system-code strings and Korean titles wrapping awkwardly under tight widths, we decoupled translation keys into distinct variables. By replacing horizontal runs with a stacked vertical alignment, the monospace telemetry sits compactly on top, and the Korean title flows natively below, maintaining clean word breaks on any responsive width.
+
+<!-- threelight-atlas-block:applied-insight -->
 
 ## Applied Insight // Flawless 0px Layout Synchronization and Legibility Standard Conquest
 
@@ -70,6 +119,8 @@ Second, we strictly defended accessibility standards. We removed illegible secon
   - As-Is State: Unable to view or audit underlying raw code diagram
   - To-Be Design: Instant toggling between diagram and raw code via top attributes bar
   - Impact: 200% increase in layout auditability and debugging comfort
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Layout Frame Harmonization and Decoupled Translation Writing Costs
 

@@ -16,8 +16,61 @@ topics:
   - "refactoring"
   - "json-schema"
   - "clean-code"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 3
+    type: "System Protocol"
+    order: 11
+    tags:
+      - "Incident"
+      - "Portfolio"
+      - "React"
+      - "Refactoring"
+      - "JSON Schema"
+      - "Clean Code"
+    narrative: "An architectural task maximizing maintainability and ensuring global text accessibility by eliminating duplicate code in individual components and decoupling UI structure from data."
+  record:
+    atlasTime: "Point when bloated 900-line project pages were refactored into a shared engine"
+    actualWork: "Abstracted duplicated components in individual project pages ([Miridih](/projects/miridih), [Rendium](/projects/rendium), [ThreeLight Studio](/projects/threelight-studio)) into shared layout templates and diagram sections, unifying them under a declarative data registry"
+    remainingCost: "Using a shared template makes it harder to spontaneously try unique interactive designs per project page, leaving a strict schema maintenance burden where the data schema must be updated for every new visual layout."
+    relatedLayers:
+      - "surface"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Atlas Incident Archive"
+    - "Portfolio"
+    - "Layout Engine"
+    - "Refactoring"
+    - "React Architecture"
+  blocks:
+    -
+      id: "project-portfolio-rendering-engine-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-technical"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-diagram"
+      type: "diagram"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "project-portfolio-rendering-engine-cost"
+      type: "note"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-narrative -->
+
 ## Incident Log 012 // Wiping Out 900 Lines of Hardcoded Markup per Project Page
 
 When first building the studio portfolio pages, we wanted to maximize the personality and unique details of each project. That is why the main pages for [Miridih](https://threelight-studio.com/projects/miridih), [Rendium](https://threelight-studio.com/projects/rendium), and [ThreeLight Studio](https://threelight-studio.com/projects/threelight-studio) were implemented as separate components with different milestone flows and HUD layouts.
@@ -27,11 +80,15 @@ However, every time project content was updated or translated copy needed to be 
 The central question we asked was:
 **'Can we completely eliminate duplicate markup and unify under a data-driven rendering engine without sacrificing the visual personality and brand-specific tone of each project?'**
 
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-technical -->
+
 ## Technical Explanation // Declarative Schema Design and Shared Component Registry
 
 We decided to completely remove UI rendering code from individual project components. Instead, we redefined all project details as declarative JSON objects supporting multilingual (ko/en) content in a shared project data registry.
 
 We designed layout renderers and optional parts modules to act as a shared template engine. This built a pipeline that conditionally renders the header area, achievement cards, milestone body, timeline, and HUD based on the structure of the data. This secured a middle layer to control portfolio consistency and typography rules all at once.
+
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-diagram -->
 
 ## System Diagram // Data-Driven Portfolio Rendering Architecture
 
@@ -53,11 +110,15 @@ sequenceDiagram
   Note over S: Dynamic rendering of header, milestones,<br/>stat cards, and diagrams
 ```
 
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-insight -->
+
 ## Applied Insight // 90% Line Reduction and Securing Maintenance Scalability
 
 The greatest result of this refactoring was the dramatic harmony of performance optimization and code readability. We achieved over 90% reduction on average in markup line count (shrunk from ~900 lines to ~70 lines), alongside a reduction of duplicate UI logic and massive gains in component reusability.
 
 Since text styles and spacing rules are also governed by a single shared renderer, it became much easier to globally enforce readability guidelines (such as banning text under 14px). We achieved a state where adding data allows generating a new project detail page in just 5 minutes.
+
+<!-- threelight-atlas-block:project-portfolio-rendering-engine-cost -->
 
 ## Remaining Cost // Compromise Between Template Generalization and Individual Direction
 

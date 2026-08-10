@@ -16,8 +16,54 @@ topics:
   - "skeleton-loader"
   - "telemetry"
   - "cli"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Lab Note"
+    order: 7
+    tags:
+      - "Incident"
+      - "Multi-Threading"
+      - "Web Worker"
+      - "Skeleton Loader"
+      - "Telemetry"
+      - "CLI"
+    narrative: "싱글 스레드 한계를 돌파해 60fps 인터랙티브 프레임을 고수한 백그라운드 컴퓨팅 설계와, Layout Shift 0px를 달성하고 Playground 협소 가로폭 CLI를 개편한 최적화 기록입니다."
+  record:
+    atlasTime: "이 대화 세션 / Core Runtime 비동기 병렬화 및 실측 계측판 고도화 단계"
+    actualWork: "Web Worker 기반 비동기 백그라운드 실측 엔진 구축, fn.toString() 기반 런타임 Blob 직렬화 아키텍처 수립, 로딩 피드백을 극대화하는 Pulsing 스켈레톤 로더 추가, Playground CLI의 수직 가독성 향상 및 벤치마크 용어 정돈"
+    remainingCost: "다각적인 실 브라우저 기기 환경 하에서 발생하는 실시간 계측 지연 및 성능 수치 왜곡 데이터를 추가 수집/보정해야 하는 비용, dynamic 스크립트 CSP 대응 비용, 빌드타임 타입 검증 부재"
+    relatedLayers:
+      - "logic"
+      - "surface"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Core"
+    - "Atlas Incident Archive"
+  blocks:
+    -
+      id: "incident-007-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "applied-insight"
+      type: "insight"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-007-narrative -->
+
 ## Incident Log 007 // 버튼 하나 눌렀을 뿐인데 브라우저가 얼어버렸다? UI 프리징을 뚫어낸 Web Worker와 스켈레톤 도입기
 
 앞서 AI 에이전트를 위한 주소록과 유연한 3단계 설명 제어판을 정돈하고 나니, 마음속에 또 하나의 뜨거운 도전 정신이 솟구쳤습니다. 바로 '외부의 도움 없는 실시간 계측'이었습니다. Playground 링크를 타고 나가지 않더라도, 사용자가 이 페이지 안에서 벤치마크를 바로 돌릴 수는 없을까? 이 호기심 섞인 질문이 또 다른 격렬한 트러블슈팅의 시작이었습니다. 우리는 이 아이디어를 바로 서비스에 녹여내기로 했습니다.
@@ -27,6 +73,8 @@ series: threelight-studio-evolution
 이 묵직한 프리징 문제를 우아하게 해결하고 부드러운 60fps 주사율을 완벽히 사수하기 위해, 우리는 백그라운드 스레드 도구인 `Web Worker`를 다이내믹하게 엮어보기로 결심했습니다. 아울러 연산이 도는 찰나의 시간 동안 사용자가 겪을 미묘한 시각적 공백은 스켈레톤 UI를 심어 영리하게 채우기로 했습니다.
 
 우리가 빌딩한 백그라운드 실측 엔진과 반응형 대시보드는 [컴포넌트 연구실 및 알고리즘 실험실(threelight-studio.com/lab/algorithm)](https://threelight-studio.com/lab/algorithm)에서 바로 눌러서 테스트해 보실 수 있습니다.
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // fn.toString() 기반 런타임 Blob 융합과 체감 성능용 스켈레톤
 
@@ -55,6 +103,8 @@ flowchart LR
 
 여기에 추가로 외부 Playground의 좁은 콘솔 창에서 레이아웃이 터져버리던 `console.table`을 세로 불릿형 표기법과 자동 줄바꿈 포맷터(`wrapText`)로 전환해 Playground 가독성 장벽도 함께 해결했고, 비즈니스 냄새가 났던 '산식(formula)'이라는 기표는 랩에 완벽하게 어울리는 '성능 비교(performance comparison)'로 쌍방 순화해 주었습니다.
 
+<!-- threelight-atlas-block:applied-insight -->
+
 ## Applied Insight // 60fps 무결점 사수와 Perceived Speed 극대화의 기대 효과
 
 비동기 워커 격리와 스켈레톤 설계를 절묘하게 엮어내면서, 우리는 60fps 프레임 고수와 더불어 다음과 같은 시각적 **기대 효과**를 정조준하고 있습니다.
@@ -82,6 +132,8 @@ flowchart LR
   - As-Is: '산식' / 'formula' (엔지니어링 랩 맥락에 다소 생경한 회계 용어)
   - To-Be (실제 반영): '성능 비교' / 'performance comparison' (기술 벤치마크 정합 톤 구축)
   - 개선 효과: 기술 아카이브의 용어 일관성 완성
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // 런타임 기기별 계측 오차 데이터 수집 부담 및 dynamic 스크립트 CSP 대응 비용
 

@@ -152,11 +152,15 @@ Studio repository root explicitly:
 ```bash
 bun run content:migrate-studio -- --studio-root /path/to/threelight-studio --mode write
 bun run content:migrate-studio -- --studio-root /path/to/threelight-studio --mode check
+bun run content:migrate-studio -- --studio-root /path/to/threelight-studio --mode reconcile
 ```
 
 `write` creates only missing canonical documents and fails if an existing
 target differs from the mapped source. `check` makes no changes and verifies
 the committed documents still match the supported Studio source records.
+`reconcile` is the deliberate, one-time bootstrap path for updating existing
+non-curated Atlas documents when the migration gains newly supported canonical
+metadata. It never changes canonical IDs or curated documents.
 Studio root-relative Markdown links are normalized to
 `https://threelight-studio.com/...` so the imported documents remain valid
 outside the Studio host. Atlas block `type` is a Studio presentation hint and

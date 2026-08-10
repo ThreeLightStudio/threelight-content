@@ -15,8 +15,49 @@ topics:
   - "aesthetics"
   - "scaling-engine"
   - "headless"
-series: threelight-studio-evolution
+series: "threelight-studio-evolution"
+atlas:
+  territory: "frontend-systems"
+  roadmap:
+    kind: "incident"
+    status: "completed"
+    difficulty: 4
+    type: "Narrative Note"
+    order: 2
+    tags:
+      - "Incident"
+      - "Sandbox"
+      - "Aesthetics"
+      - "Scaling Engine"
+      - "Headless"
+    narrative: "Rejecting the maintenance burden of external Storybook packages to design a custom state workbench and dynamic CSS scale engine."
+  record:
+    atlasTime: "Studio System initial record / Component Lab activation stage"
+    actualWork: "Designed a headless workbench supporting local rendering validation without external dependencies, implementing a viewport scaling engine using CSS transform scaling"
+    remainingCost: "The duplicate maintenance burden of custom component specifications alongside production code, and style isolation limits due to rendering inside the same DOM"
+    relatedLayers:
+      - "surface"
+      - "display"
+  relatedDocuments: []
+  appliedProjectLabels:
+    - "ThreeLight Studio Body"
+    - "Component Lab Sandbox"
+  blocks:
+    -
+      id: "incident-002-narrative"
+      type: "narrative"
+      format: "markdown"
+    -
+      id: "technical-explanation"
+      type: "concept"
+      format: "markdown"
+    -
+      id: "remaining-cost"
+      type: "insight"
+      format: "markdown"
 ---
+<!-- threelight-atlas-block:incident-002-narrative -->
+
 ## Incident Log 002 // Why We Chose a Built-in Storybook Instead of Heavy External Tools
 
 We ran into severe overhead when designing shared components like GNB headers and language switchers that are anchored at the top and govern the site's overall flow. Because these components were deeply bound up with the state and layout of multiple other pages, it was extremely difficult to fine-tune styles or test micro-interactions at responsive breakpoints under isolated conditions.
@@ -26,6 +67,8 @@ Adopting heavy component-viewer libraries like Storybook—widely used in the in
 This record is the behind-the-scenes story of building a lightweight Component Lab, designed to operate fully independently inside the studio body instead of relying on heavy off-the-shelf tools.
 
 You can inspect the live workbench and play with the component properties directly inside the studio console's [Component Lab(threelight-studio.com/lab)](https://threelight-studio.com/lab).
+
+<!-- threelight-atlas-block:technical-explanation -->
 
 ## Technical Explanation // Implementing Headless State Management and CSS Scale Compression Engine
 
@@ -57,6 +100,8 @@ flowchart TD
   GS -->|Grid/Glow Link| LP
   PH --> LP
 ```
+
+<!-- threelight-atlas-block:remaining-cost -->
 
 ## Remaining Cost // Dual Maintenance of Vanilla Markup Specs and DOM Isolation Limits
 
