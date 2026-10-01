@@ -9,6 +9,8 @@ It is not a ThreeLight Studio data directory, and it is not an asset
 repository. ThreeLight Studio is one consumer of this content; publishing
 platforms and future agent-facing tools may be other consumers.
 
+**Start here:** [content convention](schema/content-convention.md) · [public example](content/articles/canonical-content-source--7sJjYFKa.en.md) · [authoring and validation commands](#content-commands)
+
 ## Why this repository exists
 
 ### Staleness
