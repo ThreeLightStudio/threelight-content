@@ -6,7 +6,7 @@ language: "ko"
 title: "Incident 012: 프로젝트 상세 페이지의 중복 마크업을 제거하고 데이터 기반 렌더링 엔진으로 통일했습니다"
 summary: "프로젝트 상세 페이지마다 제각기 흩어져 있던 방대한 중복 마크업을 하나의 공통 JSON 구조와 템플릿 엔진으로 마이그레이션하여 포트폴리오 유지보수 비용을 획기적으로 낮춘 리팩토링 기록입니다."
 createdAt: "2026-06-06T20:06:42+09:00"
-updatedAt: "2026-06-06T20:06:42+09:00"
+updatedAt: "2026-12-06T02:36:24.375+09:00"
 status: "published"
 date: "2026-06-06"
 topics:
@@ -35,7 +35,7 @@ atlas:
     narrative: "개별 컴포넌트의 중복 코드를 제거하고 UI 구조와 데이터를 격리하여 유지보수성을 극대화하고 텍스트 접근성을 일괄 보장하는 아키텍처 작업입니다."
   record:
     atlasTime: "포트폴리오의 900줄 넘는 복잡한 마크업을 하나의 공통 엔진으로 묶어낸 시점"
-    actualWork: "각 프로젝트 상세 페이지([Miridih](/projects/miridih), [Rendium](/projects/rendium), [ThreeLight Studio](/projects/threelight-studio))의 중복 컴포넌트들을 공통 레이아웃 템플릿과 다이어그램 섹션으로 추상화하고, 선언적 데이터 레지스트리 기반의 통합 렌더링 파이프라인으로 합침"
+    actualWork: "각 프로젝트 상세 페이지(Miridih, [Rendium](/projects/rendium), [ThreeLight Studio](/projects/threelight-studio))의 중복 컴포넌트들을 공통 레이아웃 템플릿과 다이어그램 섹션으로 추상화하고, 선언적 데이터 레지스트리 기반의 통합 렌더링 파이프라인으로 합침"
     remainingCost: "공통 템플릿을 공유하다 보니 각 프로젝트 페이지에만 들어가는 독특한 디자인(예: 비정형 캔버스 효과 등)을 즉흥적으로 시도하기가 까다로워졌습니다. 새로운 시각 구조가 필요할 때마다 데이터 스키마 타입을 매번 확장해야 하는 제약이 남았습니다."
     relatedLayers:
       - "surface"
@@ -73,7 +73,7 @@ atlas:
 
 ## Incident Log 012 // 프로젝트 상세 페이지의 900줄짜리 하드코딩 마크업을 지우다
 
-처음 스튜디오 포트폴리오 페이지를 만들 때, 우리는 각 프로젝트의 개성과 고유한 연출을 극대화하고 싶었습니다. [Miridih](https://threelight-studio.com/projects/miridih), [Rendium](https://threelight-studio.com/projects/rendium), [ThreeLight Studio](https://threelight-studio.com/projects/threelight-studio) 본체 페이지가 제각기 다른 마일스톤 흐름과 HUD 레이아웃을 가진 컴포넌트로 구현되었던 것도 그 때문이었습니다.
+처음 스튜디오 포트폴리오 페이지를 만들 때, 우리는 각 프로젝트의 개성과 고유한 연출을 극대화하고 싶었습니다. Miridih, [Rendium](https://threelight-studio.com/projects/rendium), [ThreeLight Studio](https://threelight-studio.com/projects/threelight-studio) 본체 페이지가 제각기 다른 마일스톤 흐름과 HUD 레이아웃을 가진 컴포넌트로 구현되었던 것도 그 때문이었습니다.
 
 하지만 프로젝트 내용이 업데이트되거나 번역 문구를 추가해야 할 때마다, 우리는 900줄이 넘는 React 마크업 코드 속을 헤매야 했습니다. 한 군데 스타일을 바꾸면 세 군데 파일에서 동일한 마일스톤 아티클, 메트릭 카드, 타임라인 코드를 일일이 수동으로 찾아 고쳐야 했습니다.
 
