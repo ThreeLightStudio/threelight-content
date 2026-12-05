@@ -6,7 +6,7 @@ language: "en"
 title: "Incident 012: Eliminating Duplicate Markup in Project Detail Pages and Unifying with a Data-Driven Rendering Engine"
 summary: "A record of refactoring that dramatically lowered maintenance costs of the portfolio by migrating bloated, duplicated markup on individual project detail pages into a shared JSON structure and template engine."
 createdAt: "2026-06-06T20:06:42+09:00"
-updatedAt: "2026-06-06T20:06:42+09:00"
+updatedAt: "2026-12-06T02:36:24.312+09:00"
 status: "published"
 date: "2026-06-06"
 topics:
@@ -35,7 +35,7 @@ atlas:
     narrative: "An architectural task maximizing maintainability and ensuring global text accessibility by eliminating duplicate code in individual components and decoupling UI structure from data."
   record:
     atlasTime: "Point when bloated 900-line project pages were refactored into a shared engine"
-    actualWork: "Abstracted duplicated components in individual project pages ([Miridih](/projects/miridih), [Rendium](/projects/rendium), [ThreeLight Studio](/projects/threelight-studio)) into shared layout templates and diagram sections, unifying them under a declarative data registry"
+    actualWork: "Abstracted duplicated components in individual project pages (Miridih, [Rendium](/projects/rendium), [ThreeLight Studio](/projects/threelight-studio)) into shared layout templates and diagram sections, unifying them under a declarative data registry"
     remainingCost: "Using a shared template makes it harder to spontaneously try unique interactive designs per project page, leaving a strict schema maintenance burden where the data schema must be updated for every new visual layout."
     relatedLayers:
       - "surface"
@@ -73,7 +73,7 @@ atlas:
 
 ## Incident Log 012 // Wiping Out 900 Lines of Hardcoded Markup per Project Page
 
-When first building the studio portfolio pages, we wanted to maximize the personality and unique details of each project. That is why the main pages for [Miridih](https://threelight-studio.com/projects/miridih), [Rendium](https://threelight-studio.com/projects/rendium), and [ThreeLight Studio](https://threelight-studio.com/projects/threelight-studio) were implemented as separate components with different milestone flows and HUD layouts.
+When first building the studio portfolio pages, we wanted to maximize the personality and unique details of each project. That is why the main pages for Miridih, [Rendium](https://threelight-studio.com/projects/rendium), and [ThreeLight Studio](https://threelight-studio.com/projects/threelight-studio) were implemented as separate components with different milestone flows and HUD layouts.
 
 However, every time project content was updated or translated copy needed to be added, we had to navigate through over 900 lines of hardcoded React markup. Changing a style in one place meant manually finding and editing the same milestone articles, metric cards, and timeline code in three separate files. In the end, codes that appeared independent on the surface were repeating nearly identical layout patterns, leading to bundle size pressure and maintenance lag.
 
